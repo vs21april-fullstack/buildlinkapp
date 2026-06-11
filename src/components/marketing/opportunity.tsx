@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 
@@ -43,7 +43,7 @@ export function Opportunity() {
             className="mt-10 h-12 rounded-full px-8 text-base font-semibold"
             asChild
           >
-            <Link href="/dashboard">Browse Jobs</Link>
+            <Link href="/signup">Browse Jobs</Link>
           </Button>
         </div>
 

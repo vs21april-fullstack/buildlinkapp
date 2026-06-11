@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { Plus, Search } from "lucide-react";
 
@@ -48,7 +48,7 @@ export function Hero() {
               className="h-12 rounded-full border-white/40 bg-transparent px-7 text-base font-semibold text-white hover:bg-white/10 hover:text-white"
               asChild
             >
-              <Link href="/dashboard">
+              <Link href="/signup">
                 <Plus className="size-4" />
                 Post a Project
               </Link>

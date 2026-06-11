@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Check, Star, Users, ClipboardCheck } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -124,7 +124,7 @@ export function Pricing() {
                   variant={plan.featured ? "default" : "outline"}
                   asChild
                 >
-                  <Link href="/dashboard">{plan.cta}</Link>
+                  <Link href="/signup">{plan.cta}</Link>
                 </Button>
               </CardFooter>
             </Card>
