@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import {
+  contractors,
   currentUser,
   dashboardStats,
   messages,
@@ -28,6 +29,9 @@ import {
   recommendedContractors,
   savedContractors,
 } from "@/lib/mock-data";
+
+const contractorHref = (id: string) =>
+  contractors.some((c) => c.id === id) ? `/contractors/${id}` : "/contractors";
 
 export const metadata = {
   title: "Dashboard",
@@ -65,7 +69,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <Button className="rounded-full" asChild>
-          <Link href="/projects">
+          <Link href="/projects/new">
             <Plus className="size-4" />
             Post a Project
           </Link>
@@ -123,7 +127,7 @@ export default function DashboardPage() {
               {recentProjects.map((project) => (
                 <Link
                   key={project.id}
-                  href="/projects"
+                  href={`/projects/${project.id}`}
                   className="flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-muted/60"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
@@ -171,7 +175,7 @@ export default function DashboardPage() {
                 {savedContractors.map((contractor) => (
                   <Link
                     key={contractor.id}
-                    href="/contractors"
+                    href={contractorHref(contractor.id)}
                     className="flex items-center gap-3 rounded-xl border p-3 transition-all hover:border-primary/40 hover:shadow-sm"
                   >
                     <Avatar className="size-10">
@@ -284,7 +288,7 @@ export default function DashboardPage() {
                     className="rounded-full"
                     asChild
                   >
-                    <Link href="/contractors">View</Link>
+                    <Link href={contractorHref(contractor.id)}>View</Link>
                   </Button>
                 </div>
               ))}
