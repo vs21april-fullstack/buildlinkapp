@@ -1,0 +1,236 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Eye, EyeOff, HardHat, Loader2, Wrench } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { GoogleIcon } from "@/components/auth/google-icon";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
+
+const signupSchema = z.object({
+  accountType: z.enum(["contractor", "subcontractor"]),
+  fullName: z.string().min(2, "Enter your full name"),
+  company: z.string().min(2, "Enter your company name"),
+  email: z.email("Enter a valid email address"),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .regex(/[0-9]/, "Password must include at least one number"),
+});
+
+type SignupValues = z.infer<typeof signupSchema>;
+
+const accountTypes = [
+  {
+    value: "contractor" as const,
+    icon: HardHat,
+    title: "General Contractor",
+    description: "I want to post projects and hire crews",
+  },
+  {
+    value: "subcontractor" as const,
+    icon: Wrench,
+    title: "Subcontractor",
+    description: "I want to find work and submit proposals",
+  },
+];
+
+export default function SignupPage() {
+  const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<SignupValues>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      accountType: "contractor",
+      fullName: "",
+      company: "",
+      email: "",
+      password: "",
+    },
+  });
+
+  const accountType = watch("accountType");
+
+  const onSubmit = async (values: SignupValues) => {
+    // Frontend-only for this milestone — auth wiring lands with the backend.
+    void values;
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    router.push("/dashboard");
+  };
+
+  return (
+    <div>
+      <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
+      <p className="mt-1.5 text-sm text-muted-foreground">
+        Join thousands of construction professionals on CrewUp.
+      </p>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+        {/* Account type */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          {accountTypes.map((type) => (
+            <button
+              key={type.value}
+              type="button"
+              onClick={() => setValue("accountType", type.value)}
+              className={cn(
+                "rounded-xl border-2 p-4 text-left transition-all",
+                accountType === type.value
+                  ? "border-primary bg-accent/60"
+                  : "border-border hover:border-primary/40",
+              )}
+            >
+              <type.icon
+                className={cn(
+                  "size-5",
+                  accountType === type.value
+                    ? "text-primary"
+                    : "text-muted-foreground",
+                )}
+              />
+              <p className="mt-2 text-sm font-semibold">{type.title}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {type.description}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Label htmlFor="fullName">Full name</Label>
+            <Input
+              id="fullName"
+              placeholder="John Contractor"
+              autoComplete="name"
+              aria-invalid={!!errors.fullName}
+              {...register("fullName")}
+            />
+            {errors.fullName && (
+              <p className="text-sm text-destructive">
+                {errors.fullName.message}
+              </p>
+            )}
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="company">Company name</Label>
+            <Input
+              id="company"
+              placeholder="ProBuild Solutions"
+              autoComplete="organization"
+              aria-invalid={!!errors.company}
+              {...register("company")}
+            />
+            {errors.company && (
+              <p className="text-sm text-destructive">
+                {errors.company.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="email">Work email</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="you@company.com"
+            autoComplete="email"
+            aria-invalid={!!errors.email}
+            {...register("email")}
+          />
+          {errors.email && (
+            <p className="text-sm text-destructive">{errors.email.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="password">Password</Label>
+          <div className="relative">
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="8+ characters, with a number"
+              autoComplete="new-password"
+              aria-invalid={!!errors.password}
+              className="pr-10"
+              {...register("password")}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? (
+                <EyeOff className="size-4" />
+              ) : (
+                <Eye className="size-4" />
+              )}
+            </button>
+          </div>
+          {errors.password && (
+            <p className="text-sm text-destructive">
+              {errors.password.message}
+            </p>
+          )}
+        </div>
+
+        <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
+          {isSubmitting && <Loader2 className="size-4 animate-spin" />}
+          Create Account
+        </Button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          By signing up you agree to CrewUp&apos;s{" "}
+          <Link href="#" className="underline hover:text-foreground">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="#" className="underline hover:text-foreground">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </form>
+
+      <div className="my-6 flex items-center gap-3">
+        <Separator className="flex-1" />
+        <span className="text-xs uppercase tracking-wider text-muted-foreground">
+          or
+        </span>
+        <Separator className="flex-1" />
+      </div>
+
+      <Button variant="outline" className="w-full" type="button">
+        <GoogleIcon className="size-4" />
+        Sign up with Google
+      </Button>
+
+      <p className="mt-8 text-center text-sm text-muted-foreground">
+        Already have an account?{" "}
+        <Link
+          href="/login"
+          className="font-semibold text-primary hover:underline"
+        >
+          Log in
+        </Link>
+      </p>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Plus, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,7 @@ export function CallToAction() {
             className="h-12 rounded-full px-8 text-base font-semibold"
             asChild
           >
-            <Link href="/dashboard">
+            <Link href="/signup">
               <Plus className="size-4" />
               Post a Project
             </Link>

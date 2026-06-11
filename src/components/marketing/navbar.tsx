@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Menu } from "lucide-react";
@@ -43,10 +43,10 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <Button variant="ghost" asChild>
-            <Link href="/dashboard">Log In</Link>
+            <Link href="/login">Log In</Link>
           </Button>
           <Button asChild>
-            <Link href="/dashboard">Sign Up</Link>
+            <Link href="/signup">Sign Up</Link>
           </Button>
         </div>
 
@@ -76,10 +76,10 @@ export function Navbar() {
             </nav>
             <div className="mt-auto flex flex-col gap-2 p-4">
               <Button variant="outline" asChild>
-                <Link href="/dashboard">Log In</Link>
+                <Link href="/login">Log In</Link>
               </Button>
               <Button asChild>
-                <Link href="/dashboard">Sign Up</Link>
+                <Link href="/signup">Sign Up</Link>
               </Button>
             </div>
           </SheetContent>
