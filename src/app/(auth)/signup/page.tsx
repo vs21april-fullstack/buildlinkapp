@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, HardHat, Loader2, Wrench } from "lucide-react";
+import { Eye, EyeOff, HardHat, Loader2, MailCheck, Wrench } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const signupSchema = z.object({
@@ -46,6 +47,8 @@ const accountTypes = [
 export default function SignupPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
 
   const {
     register,
@@ -67,11 +70,52 @@ export default function SignupPage() {
   const accountType = watch("accountType");
 
   const onSubmit = async (values: SignupValues) => {
-    // Frontend-only for this milestone — auth wiring lands with the backend.
-    void values;
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    router.push("/dashboard");
+    setAuthError(null);
+    const supabase = createClient();
+    const { data, error } = await supabase.auth.signUp({
+      email: values.email,
+      password: values.password,
+      options: {
+        data: {
+          full_name: values.fullName,
+          company: values.company,
+          account_type: values.accountType,
+        },
+      },
+    });
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+    if (data.session) {
+      router.push("/dashboard");
+      router.refresh();
+    } else {
+      // Email confirmation is enabled in Supabase — no session until verified.
+      setConfirmEmail(values.email);
+    }
   };
+
+  if (confirmEmail) {
+    return (
+      <div className="text-center">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent text-primary">
+          <MailCheck className="size-7" />
+        </span>
+        <h1 className="mt-5 text-2xl font-bold tracking-tight">
+          Check your email
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          We sent a confirmation link to{" "}
+          <span className="font-semibold text-foreground">{confirmEmail}</span>.
+          Click it to activate your CrewUp account, then log in.
+        </p>
+        <Button variant="outline" className="mt-6" asChild>
+          <Link href="/login">Go to Log In</Link>
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -81,6 +125,14 @@ export default function SignupPage() {
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+        {authError && (
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
+          >
+            {authError}
+          </p>
+        )}
         {/* Account type */}
         <div className="grid gap-3 sm:grid-cols-2">
           {accountTypes.map((type) => (

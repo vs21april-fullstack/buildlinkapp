@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Bell, ChevronDown, LogOut, Menu, Search, Settings, UserRound } from "lucide-react";
 
 import { SidebarNav } from "@/components/app/sidebar";
@@ -18,9 +19,45 @@ import {
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { currentUser } from "@/lib/mock-data";
+import { createClient } from "@/lib/supabase/client";
 
 export function Topbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const router = useRouter();
+  const [displayName, setDisplayName] = useState(currentUser.name);
+  const [displayRole, setDisplayRole] = useState(currentUser.role);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (!user) return;
+      const meta = user.user_metadata as {
+        full_name?: string;
+        company?: string;
+        account_type?: string;
+      };
+      setDisplayName(meta.full_name ?? user.email ?? currentUser.name);
+      setDisplayRole(
+        meta.account_type === "subcontractor"
+          ? "Subcontractor"
+          : "General Contractor",
+      );
+    });
+  }, []);
+
+  const initials = displayName
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push("/login");
+    router.refresh();
+  };
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b bg-white/90 px-4 backdrop-blur-md sm:px-6">
@@ -58,20 +95,20 @@ export function Topbar() {
             <Button variant="ghost" className="gap-2 rounded-full pl-1.5 pr-2.5">
               <Avatar className="size-8">
                 <AvatarFallback className="bg-primary text-xs font-semibold text-white">
-                  {currentUser.initials}
+                  {initials}
                 </AvatarFallback>
               </Avatar>
               <span className="hidden text-sm font-medium md:inline">
-                {currentUser.name}
+                {displayName}
               </span>
               <ChevronDown className="size-4 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuLabel>
-              <p>{currentUser.name}</p>
+              <p>{displayName}</p>
               <p className="text-xs font-normal text-muted-foreground">
-                {currentUser.role}
+                {displayRole}
               </p>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
@@ -86,10 +123,8 @@ export function Topbar() {
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link href="/login">
-                <LogOut className="size-4" /> Log Out
-              </Link>
+            <DropdownMenuItem onSelect={handleLogout}>
+              <LogOut className="size-4" /> Log Out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

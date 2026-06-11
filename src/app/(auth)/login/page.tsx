@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { createClient } from "@/lib/supabase/client";
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -26,6 +27,7 @@ type LoginValues = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -41,10 +43,22 @@ export default function LoginPage() {
   const remember = watch("remember");
 
   const onSubmit = async (values: LoginValues) => {
-    // Frontend-only for this milestone — auth wiring lands with the backend.
-    void values;
-    await new Promise((resolve) => setTimeout(resolve, 700));
+    setAuthError(null);
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+      email: values.email,
+      password: values.password,
+    });
+    if (error) {
+      setAuthError(
+        error.message === "Invalid login credentials"
+          ? "Incorrect email or password. Please try again."
+          : error.message,
+      );
+      return;
+    }
     router.push("/dashboard");
+    router.refresh();
   };
 
   return (
@@ -68,6 +82,14 @@ export default function LoginPage() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        {authError && (
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
+          >
+            {authError}
+          </p>
+        )}
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
           <Input
