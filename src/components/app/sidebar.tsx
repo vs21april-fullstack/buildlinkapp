@@ -28,7 +28,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         className="flex items-center gap-2.5 px-5 py-5"
         onClick={onNavigate}
       >
-        <LogoMark className="size-8 rounded-lg ring-1 ring-white/20" />
+        <LogoMark variant="light" className="size-8 rounded-lg" />
         <span className="text-lg font-extrabold tracking-tight text-white">
           CREW<span className="text-primary brightness-150">UP</span>
         </span>
