@@ -8,6 +8,7 @@ import { Eye, EyeOff, HardHat, Loader2, MailCheck, Wrench } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { FacebookAuthIcon } from "@/components/auth/facebook-icon";
 import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -269,10 +270,16 @@ export default function SignupPage() {
         <Separator className="flex-1" />
       </div>
 
-      <Button variant="outline" className="w-full" type="button">
-        <GoogleIcon className="size-4" />
-        Sign up with Google
-      </Button>
+      <div className="space-y-2.5">
+        <Button variant="outline" className="w-full" type="button">
+          <GoogleIcon className="size-4" />
+          Sign up with Google
+        </Button>
+        <Button variant="outline" className="w-full" type="button">
+          <FacebookAuthIcon className="size-4" />
+          Sign up with Facebook
+        </Button>
+      </div>
 
       <p className="mt-8 text-center text-sm text-muted-foreground">
         Already have an account?{" "}

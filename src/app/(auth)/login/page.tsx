@@ -8,6 +8,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { FacebookAuthIcon } from "@/components/auth/facebook-icon";
 import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -69,10 +70,16 @@ export default function LoginPage() {
         Log in to your CrewUp account to manage your projects and crews.
       </p>
 
-      <Button variant="outline" className="mt-8 w-full" type="button">
-        <GoogleIcon className="size-4" />
-        Continue with Google
-      </Button>
+      <div className="mt-8 space-y-2.5">
+        <Button variant="outline" className="w-full" type="button">
+          <GoogleIcon className="size-4" />
+          Continue with Google
+        </Button>
+        <Button variant="outline" className="w-full" type="button">
+          <FacebookAuthIcon className="size-4" />
+          Continue with Facebook
+        </Button>
+      </div>
 
       <div className="my-6 flex items-center gap-3">
         <Separator className="flex-1" />
