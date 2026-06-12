@@ -137,6 +137,33 @@
   }
 }
 
+/* Branded scrollbar (WebKit: Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.96 0.008 250);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--navy));
+  border-radius: 8px;
+  border: 3px solid oklch(0.96 0.008 250);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    oklch(0.62 0.215 262.7),
+    var(--primary)
+  );
+}
+/* Firefox only — setting scrollbar-color in Chrome disables the styles above */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: oklch(0.546 0.215 262.7) oklch(0.96 0.008 250);
+  }
+}
+
 @layer utilities {
   /* Staggered hero entrance */
   .animate-rise {

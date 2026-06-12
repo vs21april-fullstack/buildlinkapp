@@ -109,15 +109,15 @@ export function Footer() {
 
           {columns.map((column) => (
             <div key={column.heading}>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-white/90">
+              <h3 className="text-sm font-semibold text-white">
                 {column.heading}
               </h3>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-5 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/60 transition-colors hover:text-white"
+                      className="text-sm text-white/60 transition-colors hover:text-blue-400"
                       {...(link.href.startsWith("http")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
@@ -144,9 +144,20 @@ export function Footer() {
             </a>{" "}
             All rights reserved.
           </p>
-          <p className="text-sm text-white/50">
-            Built for the construction industry.
-          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/#"
+              className="text-sm text-white/50 transition-colors hover:text-blue-400"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/#"
+              className="text-sm text-white/50 transition-colors hover:text-blue-400"
+            >
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

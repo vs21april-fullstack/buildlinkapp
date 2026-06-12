@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
@@ -14,11 +14,11 @@ import {
 } from "@/components/ui/sheet";
 
 const navLinks = [
-  { label: "How it Works", href: "#how-it-works" },
+  { label: "How It Works", href: "#how-it-works" },
   { label: "Find Work", href: "#find-work" },
   { label: "Find Contractors", href: "#find-contractors" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Resources", href: "#resources" },
+  { label: "Resources", href: "#resources", chevron: true },
 ];
 
 export function Navbar() {
@@ -34,9 +34,10 @@ export function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
+              {link.chevron && <ChevronDown className="size-3.5" />}
             </Link>
           ))}
         </nav>
