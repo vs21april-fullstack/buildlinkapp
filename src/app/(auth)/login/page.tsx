@@ -34,7 +34,7 @@ export default function LoginPage() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("error") === "confirmation") {
       setAuthError(
-        "That confirmation link is invalid or has expired. Log in to receive a new one, or sign up again.",
+        "That link is invalid or has expired. Log in for a new confirmation email, or use Forgot Password to request a new reset link.",
       );
     }
   }, []);
@@ -126,7 +126,7 @@ export default function LoginPage() {
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
             <Link
-              href="#"
+              href="/forgot-password"
               className="text-sm font-medium text-primary hover:underline"
             >
               Forgot password?

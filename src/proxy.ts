@@ -10,6 +10,8 @@ const PROTECTED_PREFIXES = [
   "/reviews",
   "/saved",
   "/settings",
+  // Requires the temporary session created by the password-recovery link.
+  "/reset-password",
 ];
 
 export async function proxy(request: NextRequest) {
