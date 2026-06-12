@@ -3,13 +3,12 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import { CookieConsent } from "@/components/cookie-consent";
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const siteDescription =
   "CrewUp is the marketplace for general contractors to find trusted subcontractors and build stronger teams. Post projects, find work, and connect with verified construction professionals nationwide.";
 

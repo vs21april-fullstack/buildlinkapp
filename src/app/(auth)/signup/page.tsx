@@ -77,6 +77,7 @@ export default function SignupPage() {
       email: values.email,
       password: values.password,
       options: {
+        emailRedirectTo: `${window.location.origin}/auth/confirm?next=/dashboard`,
         data: {
           full_name: values.fullName,
           company: values.company,
