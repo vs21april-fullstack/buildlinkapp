@@ -70,6 +70,7 @@ create trigger on_auth_user_created
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at := now();
@@ -81,3 +82,22 @@ drop trigger if exists profiles_set_updated_at on public.profiles;
 create trigger profiles_set_updated_at
   before update on public.profiles
   for each row execute function public.set_updated_at();
+
+-- ============================================================
+-- 5. Lock down trigger functions — not callable via the API
+-- ============================================================
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.set_updated_at() from public, anon, authenticated;
+
+-- ============================================================
+-- 6. Backfill profiles for users created before the trigger
+-- ============================================================
+insert into public.profiles (id, full_name, company, account_type)
+select
+  u.id,
+  coalesce(u.raw_user_meta_data ->> 'full_name', ''),
+  coalesce(u.raw_user_meta_data ->> 'company', ''),
+  coalesce(u.raw_user_meta_data ->> 'account_type', 'contractor')
+from auth.users u
+left join public.profiles p on p.id = u.id
+where p.id is null;

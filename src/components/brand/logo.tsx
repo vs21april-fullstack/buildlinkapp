@@ -41,24 +41,16 @@ export function Logo({
   variant?: LogoVariant;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark variant={variant} />
-      <span
-        className={cn(
-          "text-xl font-extrabold tracking-tight",
-          variant === "dark" ? "text-foreground" : "text-white",
-        )}
-      >
-        CREW
-        <span
-          className={cn(
-            "text-primary",
-            variant === "light" && "brightness-150 saturate-150",
-          )}
-        >
-          UP
-        </span>
-      </span>
-    </span>
+    <Image
+      src={
+        variant === "dark"
+          ? "/brand/crewup-horizontal-dark.png"
+          : "/brand/crewup-horizontal-light.png"
+      }
+      alt="CrewUp — a Robb Building Materials co."
+      width={1280}
+      height={240}
+      className={cn("h-9 w-auto", className)}
+    />
   );
 }
