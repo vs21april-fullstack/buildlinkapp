@@ -23,12 +23,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  contractors,
-  projects,
-  savedProjects,
-  savedSearches,
-} from "@/lib/mock-data";
+import type { Contractor } from "@/lib/mock-data";
+import type { SavedData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -36,21 +32,6 @@ import { cn } from "@/lib/utils";
 /* ------------------------------------------------------------------ */
 
 type SavedFilter = "all" | "projects" | "contractors" | "searches";
-
-const projectImages: Record<string, string> = Object.fromEntries(
-  projects.map((p) => [p.id, p.image]),
-);
-
-const savedContractorMeta = [
-  { id: "probuild-solutions", savedOn: "Apr 10, 2026" },
-  { id: "elite-electrical", savedOn: "Apr 9, 2026" },
-  { id: "precision-painting", savedOn: "Apr 7, 2026" },
-] as const;
-
-const savedContractorRows = savedContractorMeta.flatMap((meta) => {
-  const contractor = contractors.find((c) => c.id === meta.id);
-  return contractor ? [{ ...contractor, savedOn: meta.savedOn }] : [];
-});
 
 type RecentlySavedItem = {
   type: "Project" | "Contractor" | "Search";
@@ -91,21 +72,6 @@ const recentlySaved: RecentlySavedItem[] = [
     href: "/contractors/precision-painting",
   },
 ];
-
-const filterTabs = [
-  { key: "all", label: "All Saved", icon: Bookmark },
-  { key: "projects", label: `Projects (${savedProjects.length})`, icon: Briefcase },
-  {
-    key: "contractors",
-    label: `Contractors (${savedContractorRows.length})`,
-    icon: Users,
-  },
-  { key: "searches", label: `Searches (${savedSearches.length})`, icon: Search },
-] as const satisfies readonly {
-  key: SavedFilter;
-  label: string;
-  icon: typeof Bookmark;
-}[];
 
 const MAX_VISIBLE_TRADES = 3;
 
@@ -169,7 +135,13 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
 /* Sections                                                            */
 /* ------------------------------------------------------------------ */
 
-function SavedProjectsCard() {
+function SavedProjectsCard({
+  savedProjects,
+  projectImages,
+}: {
+  savedProjects: SavedData["savedProjects"];
+  projectImages: Record<string, string>;
+}) {
   return (
     <Card>
       <SectionHeader title="Saved Projects" href="/projects" />
@@ -233,12 +205,16 @@ function SavedProjectsCard() {
   );
 }
 
-function SavedContractorsCard() {
+function SavedContractorsCard({
+  contractors,
+}: {
+  contractors: Array<Contractor & { savedOn: string }>;
+}) {
   return (
     <Card>
       <SectionHeader title="Saved Contractors" href="/contractors" />
       <CardContent className="divide-y">
-        {savedContractorRows.map((contractor) => (
+        {contractors.map((contractor) => (
           <div
             key={contractor.id}
             className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 lg:flex-row lg:items-center lg:gap-4"
@@ -291,7 +267,11 @@ function SavedContractorsCard() {
   );
 }
 
-function SavedSearchesCard() {
+function SavedSearchesCard({
+  savedSearches,
+}: {
+  savedSearches: SavedData["savedSearches"];
+}) {
   return (
     <Card>
       <SectionHeader title="Saved Searches" href="/contractors" />
@@ -388,8 +368,32 @@ function NotificationsPromoCard() {
 /* Page view                                                           */
 /* ------------------------------------------------------------------ */
 
-export function SavedView() {
+export function SavedView({
+  savedData,
+  allContractors,
+  projectImages,
+}: {
+  savedData: SavedData;
+  allContractors: Contractor[];
+  projectImages: Record<string, string>;
+}) {
   const [filter, setFilter] = useState<SavedFilter>("all");
+
+  const { savedProjects, savedContractors: savedContractorItems, savedSearches } = savedData;
+
+  const savedContractorRows = savedContractorItems
+    .map((saved) => {
+      const full = allContractors.find((c) => c.id === saved.id);
+      return full ? { ...full, savedOn: saved.savedOn ?? "" } : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const filterTabs = [
+    { key: "all" as const, label: "All Saved", icon: Bookmark },
+    { key: "projects" as const, label: `Projects (${savedProjects.length})`, icon: Briefcase },
+    { key: "contractors" as const, label: `Contractors (${savedContractorRows.length})`, icon: Users },
+    { key: "searches" as const, label: `Searches (${savedSearches.length})`, icon: Search },
+  ];
 
   const showProjects = filter === "all" || filter === "projects";
   const showContractors = filter === "all" || filter === "contractors";
@@ -431,14 +435,14 @@ export function SavedView() {
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px]">
         {/* Main column */}
         <div className="space-y-6">
-          {showProjects && <SavedProjectsCard />}
-          {showContractors && <SavedContractorsCard />}
-          {showSearchesInMain && <SavedSearchesCard />}
+          {showProjects && <SavedProjectsCard savedProjects={savedProjects} projectImages={projectImages} />}
+          {showContractors && <SavedContractorsCard contractors={savedContractorRows} />}
+          {showSearchesInMain && <SavedSearchesCard savedSearches={savedSearches} />}
         </div>
 
         {/* Sidebar */}
         <div className="space-y-6">
-          {!showSearchesInMain && <SavedSearchesCard />}
+          {!showSearchesInMain && <SavedSearchesCard savedSearches={savedSearches} />}
           <RecentlySavedCard />
           <NotificationsPromoCard />
         </div>

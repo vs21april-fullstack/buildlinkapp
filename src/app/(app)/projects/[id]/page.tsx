@@ -44,16 +44,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { conversations, currentUser, projects, teamMembers } from "@/lib/mock-data";
+import { getConversations, getProject, getTeamMembers } from "@/lib/data";
+import { currentUser } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 import { ActivityItem } from "./activity-item";
 import { FileCard } from "./file-card";
 import { StatusStepper } from "./status-stepper";
-
-export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
-}
 
 export async function generateMetadata({
   params,
@@ -61,7 +58,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const project = projects.find((p) => p.id === id);
+  const project = await getProject(id);
   return { title: project?.name ?? "Project" };
 }
 
@@ -125,7 +122,11 @@ export default async function ProjectDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const project = projects.find((p) => p.id === id);
+  const [project, conversations, teamMembers] = await Promise.all([
+    getProject(id),
+    getConversations(),
+    getTeamMembers(),
+  ]);
   if (!project) notFound();
 
   const open = project.status !== "Completed";

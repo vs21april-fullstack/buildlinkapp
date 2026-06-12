@@ -14,10 +14,12 @@ import { NotificationsTab } from "@/components/settings/notifications-tab";
 import { PreferencesTab } from "@/components/settings/preferences-tab";
 import { SecurityTab } from "@/components/settings/security-tab";
 import { TeamTab } from "@/components/settings/team-tab";
+import { getTeamMembers } from "@/lib/data";
 
 export const metadata = { title: "Settings" };
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const teamMembers = await getTeamMembers();
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
@@ -71,7 +73,7 @@ export default function SettingsPage() {
           <BillingTab />
         </TabsContent>
         <TabsContent value="team" className="mt-4">
-          <TeamTab />
+          <TeamTab members={teamMembers} />
         </TabsContent>
       </Tabs>
     </div>

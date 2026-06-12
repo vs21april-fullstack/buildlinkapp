@@ -5,7 +5,7 @@ import { Calendar, DollarSign, FileText, MapPin, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { projects } from "@/lib/mock-data";
+import { getProjects } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Projects" };
@@ -17,7 +17,9 @@ const statusTints: Record<string, string> = {
   Completed: "bg-slate-100 text-slate-600",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

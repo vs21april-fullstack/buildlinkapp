@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { reviews, reviewStats, type Review } from "@/lib/mock-data";
+import type { Review } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 /* Local display data not present in mock-data ---------------------- */
@@ -54,16 +54,6 @@ const filterMatchers: Record<FilterKey, (review: Review) => boolean> = {
   neutral: (review) => review.rating >= 3 && review.rating < 4,
   negative: (review) => review.rating < 3,
 };
-
-const withPhotosCount = reviews.filter(filterMatchers.photos).length;
-
-const filterTabs: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All Reviews" },
-  { key: "photos", label: `With Photos (${withPhotosCount})` },
-  { key: "positive", label: `Positive (${reviewStats.positive})` },
-  { key: "neutral", label: `Neutral (${reviewStats.neutral})` },
-  { key: "negative", label: `Negative (${reviewStats.negative})` },
-];
 
 const PAGE_SIZE = 3;
 
@@ -174,10 +164,23 @@ function ReviewCard({ review }: { review: Review }) {
 
 /* Explorer ----------------------------------------------------------- */
 
-export function ReviewsExplorer() {
+export function ReviewsExplorer({ reviews }: { reviews: Review[] }) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [sort, setSort] = useState<SortKey>("recent");
   const [page, setPage] = useState(1);
+
+  const withPhotosCount = reviews.filter(filterMatchers.photos).length;
+  const positiveCount = reviews.filter(filterMatchers.positive).length;
+  const neutralCount = reviews.filter(filterMatchers.neutral).length;
+  const negativeCount = reviews.filter(filterMatchers.negative).length;
+
+  const filterTabs: { key: FilterKey; label: string }[] = [
+    { key: "all", label: "All Reviews" },
+    { key: "photos", label: `With Photos (${withPhotosCount})` },
+    { key: "positive", label: `Positive (${positiveCount})` },
+    { key: "neutral", label: `Neutral (${neutralCount})` },
+    { key: "negative", label: `Negative (${negativeCount})` },
+  ];
 
   const filtered = reviews.filter(filterMatchers[filter]);
   const sorted =

@@ -25,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { allTrades, contractors } from "@/lib/mock-data";
+import { allTrades, type Contractor } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 /* Display-only constants to mirror the mock catalog size */
@@ -48,9 +48,8 @@ const experienceOptions = [
 
 const ratingOptions = ["4.5", "4.0", "3.5"] as const;
 
-const locations = Array.from(new Set(contractors.map((c) => c.location)));
-
-export function ContractorsSearch() {
+export function ContractorsSearch({ contractors }: { contractors: Contractor[] }) {
+  const locations = Array.from(new Set(contractors.map((c) => c.location)));
   const [query, setQuery] = useState("");
   const [trade, setTrade] = useState<string>("all");
   const [city, setCity] = useState<string>("all");
@@ -427,7 +426,7 @@ export function ContractorsSearch() {
                     className="flex items-center gap-1 font-normal"
                   >
                     <Star className="size-3.5 fill-amber-400 text-amber-400" />
-                    {value} &amp; up
+                    <span>{value} &amp; up</span>
                   </Label>
                 </div>
               ))}

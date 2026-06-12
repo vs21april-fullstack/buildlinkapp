@@ -21,17 +21,13 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import {
-  contractors,
-  currentUser,
-  dashboardStats,
-  messages,
-  recentProjects,
-  recommendedContractors,
-  savedContractors,
-} from "@/lib/mock-data";
-
-const contractorHref = (id: string) =>
-  contractors.some((c) => c.id === id) ? `/contractors/${id}` : "/contractors";
+  getContractors,
+  getConversations,
+  getCurrentProfile,
+  getProjects,
+  getSavedData,
+} from "@/lib/data";
+import { currentUser, dashboardStats } from "@/lib/mock-data";
 
 export const metadata = {
   title: "Dashboard",
@@ -55,14 +51,63 @@ function SectionLink({ href, label = "View All" }: { href: string; label?: strin
   );
 }
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const [allProjects, allConversations, savedData, allContractors, profile] =
+    await Promise.all([
+      getProjects(),
+      getConversations(),
+      getSavedData(),
+      getContractors(),
+      getCurrentProfile(),
+    ]);
+
+  const recentProjects = allProjects.slice(0, 3).map((p) => ({
+    id: p.id,
+    name: p.name,
+    location: p.location,
+    trades: p.trades,
+    status: p.status === "Proposals" ? "Proposals" : "Active",
+    updated: p.updated,
+  }));
+
+  const messages = allConversations.slice(0, 4).map((c) => ({
+    id: c.id,
+    sender: c.name,
+    initials: c.initials,
+    tint: c.tint,
+    preview: c.lastMessage,
+    time: c.time,
+    unread: c.unread > 0,
+  }));
+
+  const savedContractors = savedData.savedContractors;
+
+  const recommendedContractors = allContractors.slice(0, 3).map((c) => ({
+    id: c.id,
+    name: c.name,
+    trade: c.trades.join(", "),
+    initials: c.initials,
+    tint: c.tint,
+    rating: c.rating,
+    reviews: c.reviewCount,
+  }));
+
+  const contractorHref = (id: string) =>
+    allContractors.some((c) => c.id === id)
+      ? `/contractors/${id}`
+      : "/contractors";
+
+  const firstName = profile
+    ? profile.fullName.split(" ")[0] || currentUser.firstName
+    : currentUser.firstName;
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Welcome header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
-            Welcome back, {currentUser.firstName}!
+            Welcome back, {firstName}!
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Here&apos;s what&apos;s happening with your projects.

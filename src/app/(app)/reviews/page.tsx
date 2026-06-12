@@ -14,39 +14,13 @@ import {
 import { StarRating } from "@/components/app/star-rating";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { myProfile, reviewStats } from "@/lib/mock-data";
+import { getReviews } from "@/lib/data";
+import { myProfile } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 import { ReviewsExplorer } from "./reviews-explorer";
 
 export const metadata = { title: "Reviews" };
-
-/* Local display data not present in mock-data ---------------------- */
-
-const recommendationRate = "95%";
-
-const statBlocks: { value: string; label: string; sub?: string; tone?: string }[] = [
-  { value: String(reviewStats.total), label: "Total Reviews" },
-  {
-    value: String(reviewStats.positive),
-    label: "Positive",
-    sub: "(4–5 stars)",
-    tone: "text-emerald-600",
-  },
-  {
-    value: String(reviewStats.neutral),
-    label: "Neutral",
-    sub: "(3 stars)",
-    tone: "text-amber-600",
-  },
-  {
-    value: String(reviewStats.negative),
-    label: "Negative",
-    sub: "(1–2 stars)",
-    tone: "text-red-600",
-  },
-  { value: recommendationRate, label: "Recommendation" },
-];
 
 const topicMeta: Record<string, { icon: LucideIcon; tint: string }> = {
   Quality: { icon: Award, tint: "bg-emerald-50 text-emerald-600" },
@@ -55,7 +29,12 @@ const topicMeta: Record<string, { icon: LucideIcon; tint: string }> = {
   Value: { icon: CircleDollarSign, tint: "bg-amber-50 text-amber-600" },
 };
 
-/* Sub-components ---------------------------------------------------- */
+const mostMentioned = [
+  { topic: "Quality", count: 18 },
+  { topic: "Communication", count: 18 },
+  { topic: "Timeliness", count: 16 },
+  { topic: "Value", count: 12 },
+];
 
 function ProBuildLogo({ className }: { className?: string }) {
   return (
@@ -77,9 +56,31 @@ function ProBuildLogo({ className }: { className?: string }) {
   );
 }
 
-/* Page --------------------------------------------------------------- */
+export default async function ReviewsPage() {
+  const reviews = await getReviews();
 
-export default function ReviewsPage() {
+  const total = reviews.length;
+  const positive = reviews.filter((r) => r.rating >= 4).length;
+  const neutral = reviews.filter((r) => r.rating >= 3 && r.rating < 4).length;
+  const negative = reviews.filter((r) => r.rating < 3).length;
+  const average =
+    total > 0
+      ? Math.round((reviews.reduce((sum, r) => sum + r.rating, 0) / total) * 10) / 10
+      : 0;
+
+  const breakdown = [5, 4, 3, 2, 1].map((stars) => ({
+    stars,
+    count: reviews.filter((r) => Math.round(r.rating) === stars).length,
+  }));
+
+  const statBlocks: { value: string; label: string; sub?: string; tone?: string }[] = [
+    { value: String(total), label: "Total Reviews" },
+    { value: String(positive), label: "Positive", sub: "(4–5 stars)", tone: "text-emerald-600" },
+    { value: String(neutral), label: "Neutral", sub: "(3 stars)", tone: "text-amber-600" },
+    { value: String(negative), label: "Negative", sub: "(1–2 stars)", tone: "text-red-600" },
+    { value: "95%", label: "Recommendation" },
+  ];
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
@@ -115,11 +116,11 @@ export default function ReviewsPage() {
               </div>
               <div className="flex shrink-0 flex-col items-center gap-1">
                 <span className="text-4xl font-extrabold tracking-tight">
-                  {reviewStats.average}
+                  {average.toFixed(1)}
                 </span>
-                <StarRating rating={reviewStats.average} />
+                <StarRating rating={average} />
                 <span className="text-xs text-muted-foreground">
-                  ({reviewStats.total} reviews)
+                  ({total} reviews)
                 </span>
                 <Button className="mt-2">
                   <PenSquare className="size-4" />
@@ -156,7 +157,7 @@ export default function ReviewsPage() {
           </Card>
 
           {/* Filters + review list + pagination */}
-          <ReviewsExplorer />
+          <ReviewsExplorer reviews={reviews} />
         </div>
 
         {/* Right sidebar */}
@@ -167,7 +168,7 @@ export default function ReviewsPage() {
               <CardTitle className="text-base">Rating Breakdown</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {reviewStats.breakdown.map((row) => (
+              {breakdown.map((row) => (
                 <div key={row.stars} className="flex items-center gap-2.5">
                   <span className="flex w-8 shrink-0 items-center gap-1 text-sm font-medium">
                     {row.stars}
@@ -177,7 +178,7 @@ export default function ReviewsPage() {
                     <div
                       className="h-full rounded-full bg-amber-400"
                       style={{
-                        width: `${(row.count / reviewStats.total) * 100}%`,
+                        width: total > 0 ? `${(row.count / total) * 100}%` : "0%",
                       }}
                     />
                   </div>
@@ -196,14 +197,11 @@ export default function ReviewsPage() {
             </CardHeader>
             <CardContent className="text-center">
               <p className="text-4xl font-extrabold tracking-tight">
-                {reviewStats.average}
+                {average.toFixed(1)}
               </p>
-              <StarRating
-                rating={reviewStats.average}
-                className="mt-1.5 justify-center"
-              />
+              <StarRating rating={average} className="mt-1.5 justify-center" />
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Based on {reviewStats.total} reviews
+                Based on {total} reviews
               </p>
               <Button
                 variant="outline"
@@ -222,7 +220,7 @@ export default function ReviewsPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3.5">
-                {reviewStats.mostMentioned.map((topic) => {
+                {mostMentioned.map((topic) => {
                   const meta = topicMeta[topic.topic];
                   const TopicIcon = meta?.icon ?? Award;
                   return (

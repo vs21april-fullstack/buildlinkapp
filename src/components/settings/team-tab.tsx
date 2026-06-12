@@ -49,7 +49,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { teamMembers } from "@/lib/mock-data";
+import type { TeamMember } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 import { SettingsSidebar, type HelpLink } from "./settings-sidebar";
@@ -95,12 +95,12 @@ const teamHelpLinks: HelpLink[] = [
   { icon: MessageCircle, label: "Contact Support" },
 ];
 
-function TeamDonut() {
+function TeamDonut({ members }: { members: TeamMember[] }) {
   const segments = useMemo(() => {
     const counted = roleChart
       .map((entry) => {
-        const count = teamMembers.filter((m) => m.role === entry.role).length;
-        return { ...entry, count, pct: (count / teamMembers.length) * 100 };
+        const count = members.filter((m) => m.role === entry.role).length;
+        return { ...entry, count, pct: members.length > 0 ? (count / members.length) * 100 : 0 };
       })
       .filter((segment) => segment.count > 0);
     return counted.map((segment, index) => ({
@@ -109,7 +109,7 @@ function TeamDonut() {
         .slice(0, index)
         .reduce((sum, prev) => sum + prev.pct, 0),
     }));
-  }, []);
+  }, [members]);
 
   return (
     <div>
@@ -133,7 +133,7 @@ function TeamDonut() {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-2xl font-extrabold leading-none">
-              {teamMembers.length}
+              {members.length}
             </span>
             <span className="text-xs text-muted-foreground">Members</span>
           </div>
@@ -152,15 +152,15 @@ function TeamDonut() {
   );
 }
 
-export function TeamTab() {
+export function TeamTab({ members }: { members: TeamMember[] }) {
   const [query, setQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState("All Roles");
 
-  const active = teamMembers.filter((m) => m.status === "Active").length;
-  const pending = teamMembers.filter((m) => m.status === "Pending").length;
-  const inactive = teamMembers.filter((m) => m.status === "Inactive").length;
+  const active = members.filter((m) => m.status === "Active").length;
+  const pending = members.filter((m) => m.status === "Pending").length;
+  const inactive = members.filter((m) => m.status === "Inactive").length;
 
-  const filteredMembers = teamMembers.filter((member) => {
+  const filteredMembers = members.filter((member) => {
     const q = query.trim().toLowerCase();
     const matchesQuery =
       !q ||
@@ -171,7 +171,7 @@ export function TeamTab() {
   });
 
   const stats = [
-    { value: teamMembers.length, label: "Total Members", dot: "bg-primary" },
+    { value: members.length, label: "Total Members", dot: "bg-primary" },
     { value: active, label: "Active", dot: "bg-emerald-500" },
     { value: pending, label: "Pending", dot: "bg-amber-500" },
     { value: inactive, label: "Inactive", dot: "bg-slate-400" },
@@ -354,7 +354,7 @@ export function TeamTab() {
             <CardTitle className="text-base">Team Overview</CardTitle>
           </CardHeader>
           <CardContent>
-            <TeamDonut />
+            <TeamDonut members={members} />
           </CardContent>
         </Card>
 

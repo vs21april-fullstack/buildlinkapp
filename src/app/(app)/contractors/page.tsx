@@ -1,10 +1,14 @@
+import { getContractors } from "@/lib/data";
+
 import { ContractorsSearch } from "./contractors-search";
 
 export const metadata = {
   title: "Find Contractors",
 };
 
-export default function ContractorsPage() {
+export default async function ContractorsPage() {
+  const contractors = await getContractors();
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
@@ -14,7 +18,7 @@ export default function ContractorsPage() {
         </p>
       </div>
 
-      <ContractorsSearch />
+      <ContractorsSearch contractors={contractors} />
     </div>
   );
 }
