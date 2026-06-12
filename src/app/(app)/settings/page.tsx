@@ -1,3 +1,12 @@
+import {
+  Bell,
+  CreditCard,
+  Shield,
+  SlidersHorizontal,
+  User,
+  Users,
+} from "lucide-react";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AccountTab } from "@/components/settings/account-tab";
 import { BillingTab } from "@/components/settings/billing-tab";
@@ -20,12 +29,30 @@ export default function SettingsPage() {
 
       <Tabs defaultValue="account">
         <TabsList className="w-full justify-start overflow-x-auto">
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          <TabsTrigger value="preferences">Preferences</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="billing">Billing</TabsTrigger>
-          <TabsTrigger value="team">Team</TabsTrigger>
+          <TabsTrigger value="account" className="px-3">
+            <User className="size-3.5" />
+            Account
+          </TabsTrigger>
+          <TabsTrigger value="notifications" className="px-3">
+            <Bell className="size-3.5" />
+            Notifications
+          </TabsTrigger>
+          <TabsTrigger value="preferences" className="px-3">
+            <SlidersHorizontal className="size-3.5" />
+            Preferences
+          </TabsTrigger>
+          <TabsTrigger value="security" className="px-3">
+            <Shield className="size-3.5" />
+            Security
+          </TabsTrigger>
+          <TabsTrigger value="billing" className="px-3">
+            <CreditCard className="size-3.5" />
+            Billing
+          </TabsTrigger>
+          <TabsTrigger value="team" className="px-3">
+            <Users className="size-3.5" />
+            Team
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="account" className="mt-4">

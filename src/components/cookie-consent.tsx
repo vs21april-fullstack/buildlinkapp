@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Cookie } from "lucide-react";
 
@@ -8,18 +8,32 @@ import { Button } from "@/components/ui/button";
 
 const STORAGE_KEY = "crewup-cookie-consent";
 
-export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+let listeners: Array<() => void> = [];
 
-  useEffect(() => {
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      setVisible(true);
-    }
-  }, []);
+function subscribe(listener: () => void) {
+  listeners.push(listener);
+  return () => {
+    listeners = listeners.filter((l) => l !== listener);
+  };
+}
+
+function setConsent(value: "accepted" | "declined") {
+  localStorage.setItem(STORAGE_KEY, value);
+  listeners.forEach((l) => l());
+}
+
+export function CookieConsent() {
+  const consent = useSyncExternalStore(
+    subscribe,
+    () => localStorage.getItem(STORAGE_KEY),
+    // Treat the server render as already-consented so the banner only
+    // appears after hydration confirms no stored choice exists.
+    () => "pending",
+  );
+  const visible = consent === null;
 
   const choose = (value: "accepted" | "declined") => {
-    localStorage.setItem(STORAGE_KEY, value);
-    setVisible(false);
+    setConsent(value);
   };
 
   if (!visible) return null;

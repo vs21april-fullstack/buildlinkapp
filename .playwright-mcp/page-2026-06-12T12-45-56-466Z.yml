@@ -1,0 +1,266 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e4]:
+      - link "CREWUP" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e8]: CREWUP
+      - navigation [ref=e9]:
+        - link "Dashboard" [ref=e10] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e11]
+          - generic [ref=e16]: Dashboard
+        - link "Projects" [ref=e17] [cursor=pointer]:
+          - /url: /projects
+          - img [ref=e18]
+          - generic [ref=e21]: Projects
+        - link "Find Contractors" [ref=e22] [cursor=pointer]:
+          - /url: /contractors
+          - img [ref=e23]
+          - generic [ref=e26]: Find Contractors
+        - link "Messages 2" [ref=e27] [cursor=pointer]:
+          - /url: /messages
+          - img [ref=e28]
+          - generic [ref=e30]: Messages
+          - generic [ref=e31]: "2"
+        - link "My Profile" [ref=e32] [cursor=pointer]:
+          - /url: /profile
+          - img [ref=e33]
+          - generic [ref=e36]: My Profile
+        - link "Reviews" [ref=e37] [cursor=pointer]:
+          - /url: /reviews
+          - img [ref=e38]
+          - generic [ref=e40]: Reviews
+        - link "Saved" [ref=e41] [cursor=pointer]:
+          - /url: /saved
+          - img [ref=e42]
+          - generic [ref=e44]: Saved
+        - link "Settings" [ref=e45] [cursor=pointer]:
+          - /url: /settings
+          - img [ref=e46]
+          - generic [ref=e49]: Settings
+      - button "Log Out" [ref=e51]:
+        - img [ref=e52]
+        - text: Log Out
+  - generic [ref=e55]:
+    - banner [ref=e56]:
+      - generic [ref=e57]:
+        - img [ref=e58]
+        - searchbox "Search projects, contractors..." [ref=e61]
+      - generic [ref=e62]:
+        - button "Notifications" [ref=e63]:
+          - img
+          - generic [ref=e65]: Notifications
+        - button "JC John Contractor" [ref=e66]:
+          - generic [ref=e68]: JC
+          - generic [ref=e69]: John Contractor
+          - img
+    - main [ref=e70]:
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - heading "Welcome back, John!" [level=1] [ref=e74]
+            - paragraph [ref=e75]: Here's what's happening with your projects.
+          - link "Post a Project" [ref=e76] [cursor=pointer]:
+            - /url: /projects/new
+            - img
+            - text: Post a Project
+        - generic [ref=e77]:
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]:
+                - paragraph [ref=e82]: "12"
+                - paragraph [ref=e83]: Active Projects
+              - img [ref=e85]
+            - link "View all projects" [ref=e88] [cursor=pointer]:
+              - /url: /projects
+              - text: View all projects
+              - img [ref=e89]
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - generic [ref=e94]:
+                - paragraph [ref=e95]: "8"
+                - paragraph [ref=e96]: Proposals Received
+              - img [ref=e98]
+            - link "View proposals" [ref=e101] [cursor=pointer]:
+              - /url: /projects
+              - text: View proposals
+              - img [ref=e102]
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - paragraph [ref=e108]: "5"
+                - paragraph [ref=e109]: Ongoing Jobs
+              - img [ref=e111]
+            - link "View jobs" [ref=e115] [cursor=pointer]:
+              - /url: /projects
+              - text: View jobs
+              - img [ref=e116]
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - paragraph [ref=e122]: "24"
+                - paragraph [ref=e123]: Completed Jobs
+              - img [ref=e125]
+            - link "View completed" [ref=e128] [cursor=pointer]:
+              - /url: /projects
+              - text: View completed
+              - img [ref=e129]
+        - generic [ref=e131]:
+          - generic [ref=e132]:
+            - generic [ref=e133]:
+              - generic [ref=e134]:
+                - generic [ref=e135]: Recent Projects
+                - link "View All" [ref=e136] [cursor=pointer]:
+                  - /url: /projects
+              - generic [ref=e137]:
+                - link "Office Building Build-Out Austin, TX · Drywall, Electrical, HVAC Proposals 2 hrs ago" [ref=e138] [cursor=pointer]:
+                  - /url: /projects/office-building-build-out
+                  - img [ref=e140]
+                  - generic [ref=e143]:
+                    - paragraph [ref=e144]: Office Building Build-Out
+                    - paragraph [ref=e145]:
+                      - img [ref=e146]
+                      - text: Austin, TX
+                      - generic [ref=e149]: · Drywall, Electrical, HVAC
+                  - generic [ref=e150]:
+                    - generic [ref=e151]: Proposals
+                    - generic [ref=e152]: 2 hrs ago
+                - link "Warehouse Renovation Dallas, TX · Painting, Drywall, Electrical Active 2 hrs ago" [ref=e153] [cursor=pointer]:
+                  - /url: /projects/warehouse-renovation
+                  - img [ref=e155]
+                  - generic [ref=e158]:
+                    - paragraph [ref=e159]: Warehouse Renovation
+                    - paragraph [ref=e160]:
+                      - img [ref=e161]
+                      - text: Dallas, TX
+                      - generic [ref=e164]: · Painting, Drywall, Electrical
+                  - generic [ref=e165]:
+                    - generic [ref=e166]: Active
+                    - generic [ref=e167]: 2 hrs ago
+                - link "Retail Store Remodel Houston, TX · Framing, Electrical, Painting Active 1 day ago" [ref=e168] [cursor=pointer]:
+                  - /url: /projects/retail-store-remodel
+                  - img [ref=e170]
+                  - generic [ref=e173]:
+                    - paragraph [ref=e174]: Retail Store Remodel
+                    - paragraph [ref=e175]:
+                      - img [ref=e176]
+                      - text: Houston, TX
+                      - generic [ref=e179]: · Framing, Electrical, Painting
+                  - generic [ref=e180]:
+                    - generic [ref=e181]: Active
+                    - generic [ref=e182]: 1 day ago
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: Saved Contractors
+                - link "View All" [ref=e186] [cursor=pointer]:
+                  - /url: /saved
+              - generic [ref=e188]:
+                - link "TC Texas Concrete Pros Concrete 4.8" [ref=e189] [cursor=pointer]:
+                  - /url: /contractors/texas-concrete-pros
+                  - generic [ref=e191]: TC
+                  - generic [ref=e192]:
+                    - paragraph [ref=e193]: Texas Concrete Pros
+                    - paragraph [ref=e194]: Concrete
+                  - generic [ref=e195]:
+                    - img [ref=e196]
+                    - text: "4.8"
+                - link "HR HighPoint Roofing Roofing 4.7" [ref=e198] [cursor=pointer]:
+                  - /url: /contractors/highpoint-roofing
+                  - generic [ref=e200]: HR
+                  - generic [ref=e201]:
+                    - paragraph [ref=e202]: HighPoint Roofing
+                    - paragraph [ref=e203]: Roofing
+                  - generic [ref=e204]:
+                    - img [ref=e205]
+                    - text: "4.7"
+                - link "MH Metro HVAC HVAC 4.9" [ref=e207] [cursor=pointer]:
+                  - /url: /contractors/metro-hvac
+                  - generic [ref=e209]: MH
+                  - generic [ref=e210]:
+                    - paragraph [ref=e211]: Metro HVAC
+                    - paragraph [ref=e212]: HVAC
+                  - generic [ref=e213]:
+                    - img [ref=e214]
+                    - text: "4.9"
+                - link "FI Finish Line Interiors Interiors 4.6" [ref=e216] [cursor=pointer]:
+                  - /url: /contractors
+                  - generic [ref=e218]: FI
+                  - generic [ref=e219]:
+                    - paragraph [ref=e220]: Finish Line Interiors
+                    - paragraph [ref=e221]: Interiors
+                  - generic [ref=e222]:
+                    - img [ref=e223]
+                    - text: "4.6"
+          - generic [ref=e225]:
+            - generic [ref=e226]:
+              - generic [ref=e227]:
+                - generic [ref=e228]: Messages
+                - link "View All" [ref=e229] [cursor=pointer]:
+                  - /url: /messages
+              - generic [ref=e230]:
+                - link "BS BuildCo Solutions 12 min New proposal submitted for Warehouse Renovation" [ref=e231] [cursor=pointer]:
+                  - /url: /messages
+                  - generic [ref=e233]: BS
+                  - generic [ref=e234]:
+                    - generic [ref=e235]:
+                      - paragraph [ref=e236]: BuildCo Solutions
+                      - generic [ref=e237]: 12 min
+                    - paragraph [ref=e238]: New proposal submitted for Warehouse Renovation
+                - link "PC ProFinish Carpentry 1 hr Project discussion — can we confirm the timeline?" [ref=e240] [cursor=pointer]:
+                  - /url: /messages
+                  - generic [ref=e242]: PC
+                  - generic [ref=e243]:
+                    - generic [ref=e244]:
+                      - paragraph [ref=e245]: ProFinish Carpentry
+                      - generic [ref=e246]: 1 hr
+                    - paragraph [ref=e247]: Project discussion — can we confirm the timeline?
+                - link "LE Lone Star Electric 3 hrs Availability next week for the rough-in" [ref=e249] [cursor=pointer]:
+                  - /url: /messages
+                  - generic [ref=e251]: LE
+                  - generic [ref=e252]:
+                    - generic [ref=e253]:
+                      - paragraph [ref=e254]: Lone Star Electric
+                      - generic [ref=e255]: 3 hrs
+                    - paragraph [ref=e256]: Availability next week for the rough-in
+                - link "BC BuildCore 1 day Thanks! We'll review everything and get back to you." [ref=e257] [cursor=pointer]:
+                  - /url: /messages
+                  - generic [ref=e259]: BC
+                  - generic [ref=e260]:
+                    - generic [ref=e261]:
+                      - paragraph [ref=e262]: BuildCore
+                      - generic [ref=e263]: 1 day
+                    - paragraph [ref=e264]: Thanks! We'll review everything and get back to you.
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - generic [ref=e267]: Recommended Contractors
+                - link "View All" [ref=e268] [cursor=pointer]:
+                  - /url: /contractors
+              - generic [ref=e269]:
+                - generic [ref=e270]:
+                  - generic [ref=e272]: PB
+                  - generic [ref=e273]:
+                    - paragraph [ref=e274]: ProBuild Solutions
+                    - paragraph [ref=e275]:
+                      - img [ref=e276]
+                      - text: 4.8 (22) · Concrete, Framing
+                  - link "View" [ref=e278] [cursor=pointer]:
+                    - /url: /contractors/probuild-solutions
+                - generic [ref=e279]:
+                  - generic [ref=e281]: EE
+                  - generic [ref=e282]:
+                    - paragraph [ref=e283]: Elite Electrical Services
+                    - paragraph [ref=e284]:
+                      - img [ref=e285]
+                      - text: 4.7 (18) · Electrical, Lighting
+                  - link "View" [ref=e287] [cursor=pointer]:
+                    - /url: /contractors/elite-electrical
+                - generic [ref=e288]:
+                  - generic [ref=e290]: PP
+                  - generic [ref=e291]:
+                    - paragraph [ref=e292]: Precision Painting Co.
+                    - paragraph [ref=e293]:
+                      - img [ref=e294]
+                      - text: 4.9 (31) · Painting, Drywall
+                  - link "View" [ref=e296] [cursor=pointer]:
+                    - /url: /contractors/precision-painting

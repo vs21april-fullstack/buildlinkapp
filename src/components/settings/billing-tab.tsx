@@ -1,8 +1,24 @@
-import { CheckCircle2, CreditCard, Download, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  CreditCard,
+  Download,
+  FileQuestion,
+  MessageCircle,
+  Plus,
+  RotateCcw,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import {
   Table,
@@ -14,13 +30,50 @@ import {
 } from "@/components/ui/table";
 import { billingHistory, paymentMethods, planUsage } from "@/lib/mock-data";
 
-const planPerks = [
+import { SettingsSidebar, type HelpLink } from "./settings-sidebar";
+
+const planFeatures = [
   "Unlimited projects",
   "Advanced search filters",
   "Priority customer support",
-  "5 team member seats",
-  "10 GB document storage",
+  "Team management tools",
 ];
+
+const billingHelpLinks: HelpLink[] = [
+  { icon: FileQuestion, label: "Billing FAQ" },
+  { icon: MessageCircle, label: "Contact Billing Team" },
+  { icon: CreditCard, label: "Update Billing Information" },
+  { icon: RotateCcw, label: "Request a Refund" },
+];
+
+function BrandMark({ brand }: { brand: string }) {
+  if (brand === "Visa") {
+    return (
+      <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-md bg-[#1A1F71] text-[11px] font-bold tracking-widest text-white italic">
+        VISA
+      </span>
+    );
+  }
+  if (brand === "Mastercard") {
+    return (
+      <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-md border bg-white">
+        <span className="size-4 rounded-full bg-red-500" />
+        <span className="-ml-2 size-4 rounded-full bg-amber-400 opacity-90" />
+      </span>
+    );
+  }
+  return (
+    <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-md bg-navy text-white">
+      <CreditCard className="size-4" />
+    </span>
+  );
+}
+
+function usageDisplay(item: (typeof planUsage)[number]) {
+  if (item.limit === "Unlimited") return `${item.used} / Unlimited`;
+  if (item.label === "Storage") return `${item.used} GB / ${item.limit}`;
+  return `${item.used} of ${item.limit}`;
+}
 
 export function BillingTab() {
   return (
@@ -28,41 +81,36 @@ export function BillingTab() {
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Billing & Subscription</CardTitle>
+            <CardTitle className="text-base">Billing &amp; Subscription</CardTitle>
+            <CardDescription>
+              Manage your subscription plan, payment methods, and billing history.
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col gap-4 rounded-xl border border-primary/30 bg-accent/40 p-5 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 rounded-xl border border-primary/30 bg-accent/40 p-5 sm:flex-row sm:items-start">
               <div className="flex-1">
-                <p className="flex items-center gap-2">
-                  <span className="text-lg font-bold">Pro Plan</span>
-                  <Badge className="rounded-full">Active</Badge>
-                </p>
+                <Badge className="rounded-full">Current Plan</Badge>
+                <p className="mt-2 text-lg font-bold">Pro Plan</p>
                 <p className="mt-0.5 text-sm text-muted-foreground">
                   $49/month · Billed monthly · Next billing date: May 15, 2026
                 </p>
                 <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
-                  {planPerks.map((perk) => (
-                    <li key={perk} className="flex items-center gap-2 text-sm">
-                      <CheckCircle2 className="size-3.5 text-primary" />
-                      {perk}
+                  {planFeatures.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm">
+                      <CheckCircle2 className="size-3.5 shrink-0 text-primary" />
+                      {feature}
                     </li>
                   ))}
                 </ul>
               </div>
-              <Button variant="outline" className="shrink-0">
-                Manage Plan
-              </Button>
+              <Button className="shrink-0">Manage Plan</Button>
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader>
             <CardTitle className="text-base">Payment Methods</CardTitle>
-            <Button variant="outline" size="sm">
-              <Plus className="size-3.5" />
-              Add Payment Method
-            </Button>
           </CardHeader>
           <CardContent className="space-y-3">
             {paymentMethods.map((method) => (
@@ -70,14 +118,15 @@ export function BillingTab() {
                 key={method.last4}
                 className="flex items-center gap-3 rounded-xl border p-4"
               >
-                <span className="flex h-9 w-12 items-center justify-center rounded-md bg-navy text-white">
-                  <CreditCard className="size-4" />
-                </span>
-                <div className="flex-1">
-                  <p className="flex items-center gap-2 text-sm font-medium">
+                <BrandMark brand={method.brand} />
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                     {method.brand} ending in {method.last4}
                     {method.isDefault && (
-                      <Badge variant="secondary" className="rounded-full">
+                      <Badge
+                        variant="secondary"
+                        className="rounded-full bg-blue-50 text-blue-700"
+                      >
                         Default
                       </Badge>
                     )}
@@ -86,20 +135,32 @@ export function BillingTab() {
                     Expires {method.expires}
                   </p>
                 </div>
-                <Button variant="ghost" size="sm">
+                <Button variant="outline" size="sm" className="shrink-0">
                   Edit
                 </Button>
               </div>
             ))}
+            <button
+              type="button"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+            >
+              <Plus className="size-4" />
+              Add Payment Method
+            </button>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader>
             <CardTitle className="text-base">Billing History</CardTitle>
-            <Button variant="ghost" size="sm">
-              View All Invoices
-            </Button>
+            <CardAction>
+              <button
+                type="button"
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                View All Invoices
+              </button>
+            </CardAction>
           </CardHeader>
           <CardContent>
             <Table>
@@ -121,48 +182,69 @@ export function BillingTab() {
                     </TableCell>
                     <TableCell className="font-medium">{invoice.amount}</TableCell>
                     <TableCell>
-                      <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700">
+                      <Badge
+                        variant="secondary"
+                        className="rounded-full bg-emerald-50 text-emerald-700"
+                      >
                         {invoice.status}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                      >
                         <Download className="size-3.5" />
                         Download
-                      </Button>
+                      </button>
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
+            <p className="mt-4 border-t pt-4 text-sm text-muted-foreground">
+              Need help with billing?{" "}
+              <button
+                type="button"
+                className="font-medium text-primary hover:underline"
+              >
+                Contact our billing team
+              </button>
+            </p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="space-y-6">
+      <SettingsSidebar helpLinks={billingHelpLinks}>
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Plan Usage</CardTitle>
-            <p className="text-xs text-muted-foreground">Resets on May 15, 2026</p>
+            <CardDescription className="text-xs">
+              Resets on May 15, 2026
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             {planUsage.map((item) => (
               <div key={item.label}>
-                <div className="flex justify-between text-sm">
+                <div className="flex justify-between gap-2 text-sm">
                   <span className="text-muted-foreground">{item.label}</span>
-                  <span className="font-medium">
-                    {item.used} / {item.limit}
-                  </span>
+                  <span className="font-medium">{usageDisplay(item)}</span>
                 </div>
-                <Progress value={item.percent} className="mt-1.5 h-2" />
+                {item.limit !== "Unlimited" && (
+                  <Progress value={item.percent} className="mt-1.5 h-2" />
+                )}
               </div>
             ))}
-            <Button variant="outline" size="sm" className="w-full rounded-full">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
               View Usage Details
-            </Button>
+              <ArrowRight className="size-3.5" />
+            </button>
           </CardContent>
         </Card>
-      </div>
+      </SettingsSidebar>
     </div>
   );
 }

@@ -1,79 +1,85 @@
-import { BadgeCheck, Camera, PenSquare, Share2 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Award,
+  BadgeCheck,
+  CircleDollarSign,
+  Clock,
+  Home,
+  MapPin,
+  MessageSquare,
+  PenSquare,
+  Star,
+} from "lucide-react";
 
 import { StarRating } from "@/components/app/star-rating";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { myProfile, reviews, reviewStats, type Review } from "@/lib/mock-data";
+import { myProfile, reviewStats } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+
+import { ReviewsExplorer } from "./reviews-explorer";
 
 export const metadata = { title: "Reviews" };
 
-function ReviewCard({ review }: { review: Review }) {
+/* Local display data not present in mock-data ---------------------- */
+
+const recommendationRate = "95%";
+
+const statBlocks: { value: string; label: string; sub?: string; tone?: string }[] = [
+  { value: String(reviewStats.total), label: "Total Reviews" },
+  {
+    value: String(reviewStats.positive),
+    label: "Positive",
+    sub: "(4–5 stars)",
+    tone: "text-emerald-600",
+  },
+  {
+    value: String(reviewStats.neutral),
+    label: "Neutral",
+    sub: "(3 stars)",
+    tone: "text-amber-600",
+  },
+  {
+    value: String(reviewStats.negative),
+    label: "Negative",
+    sub: "(1–2 stars)",
+    tone: "text-red-600",
+  },
+  { value: recommendationRate, label: "Recommendation" },
+];
+
+const topicMeta: Record<string, { icon: LucideIcon; tint: string }> = {
+  Quality: { icon: Award, tint: "bg-emerald-50 text-emerald-600" },
+  Communication: { icon: MessageSquare, tint: "bg-blue-50 text-blue-600" },
+  Timeliness: { icon: Clock, tint: "bg-violet-50 text-violet-600" },
+  Value: { icon: CircleDollarSign, tint: "bg-amber-50 text-amber-600" },
+};
+
+/* Sub-components ---------------------------------------------------- */
+
+function ProBuildLogo({ className }: { className?: string }) {
   return (
-    <Card>
-      <CardContent className="p-5">
-        <div className="flex items-center gap-3">
-          <Avatar className="size-10">
-            <AvatarFallback className={cn("text-xs font-bold", review.tint)}>
-              {review.initials}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <p className="text-sm font-semibold">{review.author}</p>
-            <p className="text-xs text-muted-foreground">{review.date}</p>
-          </div>
-          <span className="flex items-center gap-1.5">
-            <StarRating rating={review.rating} size="size-3.5" />
-            <span className="text-sm font-semibold">{review.rating.toFixed(1)}</span>
-          </span>
-        </div>
-
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          {review.text}
-        </p>
-
-        <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 rounded-xl bg-muted/40 p-3 sm:grid-cols-4">
-          {(
-            [
-              ["Quality", review.ratings.quality],
-              ["Timeliness", review.ratings.timeliness],
-              ["Communication", review.ratings.communication],
-              ["Value", review.ratings.value],
-            ] as const
-          ).map(([label, value]) => (
-            <div key={label}>
-              <p className="text-xs text-muted-foreground">{label}</p>
-              <StarRating rating={value} size="size-3" className="mt-0.5" />
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="rounded-full font-normal">
-            Project: {review.project}
-          </Badge>
-          {review.hasPhotos && (
-            <Badge variant="secondary" className="rounded-full bg-blue-50 text-blue-700">
-              <Camera className="size-3" /> With photos
-            </Badge>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+    <div
+      className={cn(
+        "flex shrink-0 flex-col items-center justify-center rounded-2xl border bg-white p-3 shadow-xs",
+        className,
+      )}
+    >
+      <Home className="size-5 text-navy" strokeWidth={2.4} />
+      <p className="mt-1 text-center text-base font-black leading-[0.95] tracking-tight text-navy">
+        PRO
+        <span className="block">BUILD</span>
+      </p>
+      <span className="mt-1 border-t border-navy/30 pt-0.5 text-[6px] font-bold uppercase tracking-[0.3em] text-navy">
+        Solutions
+      </span>
+    </div>
   );
 }
 
-export default function ReviewsPage() {
-  const withPhotos = reviews.filter((r) => r.hasPhotos);
-  const positive = reviews.filter((r) => r.rating >= 4);
-  const neutral = reviews.filter((r) => r.rating >= 3 && r.rating < 4);
-  const negative = reviews.filter((r) => r.rating < 3);
-  const maxCount = Math.max(...reviewStats.breakdown.map((b) => b.count));
+/* Page --------------------------------------------------------------- */
 
+export default function ReviewsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
@@ -83,100 +89,98 @@ export default function ReviewsPage() {
         </p>
       </div>
 
-      {/* Header */}
-      <Card>
-        <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
-          <Avatar className="size-16 rounded-2xl">
-            <AvatarFallback className="rounded-2xl bg-navy text-lg font-bold text-white">
-              PB
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold">{myProfile.company}</h2>
-              <BadgeCheck className="size-4 text-primary" />
-            </div>
-            <div className="mt-1 flex items-center gap-2">
-              <span className="text-3xl font-extrabold">{reviewStats.average}</span>
-              <div>
-                <StarRating rating={reviewStats.average} />
-                <p className="text-xs text-muted-foreground">
-                  {reviewStats.total} reviews
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px]">
+        {/* Main column */}
+        <div className="space-y-4">
+          {/* Header card */}
+          <Card>
+            <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
+              <ProBuildLogo className="size-24" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-bold">{myProfile.company}</h2>
+                  {myProfile.verified && (
+                    <BadgeCheck className="size-5 shrink-0 fill-primary text-white" />
+                  )}
+                </div>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {myProfile.trades.join(", ")}
+                </p>
+                <p className="mt-1.5 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+                  <MapPin className="size-3.5 shrink-0" />
+                  {myProfile.location}
+                  <span className="px-0.5">·</span>
+                  {myProfile.phone}
                 </p>
               </div>
-            </div>
-          </div>
-          <div className="grid shrink-0 grid-cols-3 gap-6 text-center">
-            <div>
-              <p className="text-xl font-extrabold">{reviewStats.total}</p>
-              <p className="text-xs text-muted-foreground">Total</p>
-            </div>
-            <div>
-              <p className="text-xl font-extrabold text-emerald-600">
-                {reviewStats.positive}
-              </p>
-              <p className="text-xs text-muted-foreground">Positive</p>
-            </div>
-            <div>
-              <p className="text-xl font-extrabold text-orange-600">
-                {reviewStats.negative}
-              </p>
-              <p className="text-xs text-muted-foreground">Negative</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+              <div className="flex shrink-0 flex-col items-center gap-1">
+                <span className="text-4xl font-extrabold tracking-tight">
+                  {reviewStats.average}
+                </span>
+                <StarRating rating={reviewStats.average} />
+                <span className="text-xs text-muted-foreground">
+                  ({reviewStats.total} reviews)
+                </span>
+                <Button className="mt-2">
+                  <PenSquare className="size-4" />
+                  Write a Review
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-        {/* Reviews list */}
-        <Tabs defaultValue="all">
-          <TabsList className="w-full justify-start overflow-x-auto">
-            <TabsTrigger value="all">All Reviews ({reviews.length})</TabsTrigger>
-            <TabsTrigger value="photos">With Photos ({withPhotos.length})</TabsTrigger>
-            <TabsTrigger value="positive">Positive ({positive.length})</TabsTrigger>
-            <TabsTrigger value="neutral">Neutral ({neutral.length})</TabsTrigger>
-            <TabsTrigger value="negative">Negative ({negative.length})</TabsTrigger>
-          </TabsList>
+          {/* Stat strip */}
+          <Card>
+            <CardContent className="grid grid-cols-2 gap-y-5 p-5 text-center sm:grid-cols-5 sm:divide-x sm:divide-border">
+              {statBlocks.map((stat) => (
+                <div key={stat.label} className="px-2">
+                  <p
+                    className={cn(
+                      "text-xl font-extrabold tracking-tight",
+                      stat.tone,
+                    )}
+                  >
+                    {stat.value}
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-muted-foreground">
+                    {stat.label}
+                  </p>
+                  {stat.sub && (
+                    <p className={cn("mt-0.5 text-[11px]", stat.tone)}>
+                      {stat.sub}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
 
-          {(
-            [
-              ["all", reviews],
-              ["photos", withPhotos],
-              ["positive", positive],
-              ["neutral", neutral],
-              ["negative", negative],
-            ] as const
-          ).map(([key, list]) => (
-            <TabsContent key={key} value={key} className="mt-4 space-y-4">
-              {list.length > 0 ? (
-                list.map((review) => <ReviewCard key={review.id} review={review} />)
-              ) : (
-                <Card>
-                  <CardContent className="py-12 text-center text-sm text-muted-foreground">
-                    No reviews in this category yet.
-                  </CardContent>
-                </Card>
-              )}
-            </TabsContent>
-          ))}
-        </Tabs>
+          {/* Filters + review list + pagination */}
+          <ReviewsExplorer />
+        </div>
 
-        {/* Sidebar */}
+        {/* Right sidebar */}
         <div className="space-y-6">
+          {/* Rating breakdown */}
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Rating Breakdown</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2.5">
+            <CardContent className="space-y-3">
               {reviewStats.breakdown.map((row) => (
-                <div key={row.stars} className="flex items-center gap-3">
-                  <span className="w-7 shrink-0 text-sm font-medium">
-                    {row.stars}★
+                <div key={row.stars} className="flex items-center gap-2.5">
+                  <span className="flex w-8 shrink-0 items-center gap-1 text-sm font-medium">
+                    {row.stars}
+                    <Star className="size-3 fill-amber-400 text-amber-400" />
                   </span>
-                  <Progress
-                    value={(row.count / maxCount) * 100}
-                    className="h-2"
-                  />
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-amber-400"
+                      style={{
+                        width: `${(row.count / reviewStats.total) * 100}%`,
+                      }}
+                    />
+                  </div>
                   <span className="w-6 shrink-0 text-right text-sm text-muted-foreground">
                     {row.count}
                   </span>
@@ -185,49 +189,84 @@ export default function ReviewsPage() {
             </CardContent>
           </Card>
 
+          {/* Overall rating */}
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Overall Rating</CardTitle>
             </CardHeader>
             <CardContent className="text-center">
-              <p className="text-4xl font-extrabold">{reviewStats.average}</p>
-              <StarRating rating={reviewStats.average} className="mt-1 justify-center" />
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="text-4xl font-extrabold tracking-tight">
+                {reviewStats.average}
+              </p>
+              <StarRating
+                rating={reviewStats.average}
+                className="mt-1.5 justify-center"
+              />
+              <p className="mt-1.5 text-xs text-muted-foreground">
                 Based on {reviewStats.total} reviews
               </p>
-              <Button className="mt-4 w-full rounded-full">
+              <Button
+                variant="outline"
+                className="mt-4 w-full border-primary/40 text-primary hover:bg-accent hover:text-primary"
+              >
                 <PenSquare className="size-4" />
                 Write a Review
               </Button>
             </CardContent>
           </Card>
 
+          {/* Most mentioned */}
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Most Mentioned</CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
-              {reviewStats.mostMentioned.map((topic) => (
-                <Badge
-                  key={topic.topic}
-                  variant="secondary"
-                  className="rounded-full bg-accent text-accent-foreground"
-                >
-                  {topic.topic} ({topic.count})
-                </Badge>
-              ))}
+            <CardContent>
+              <div className="space-y-3.5">
+                {reviewStats.mostMentioned.map((topic) => {
+                  const meta = topicMeta[topic.topic];
+                  const TopicIcon = meta?.icon ?? Award;
+                  return (
+                    <div key={topic.topic} className="flex items-center gap-3">
+                      <span
+                        className={cn(
+                          "flex size-9 shrink-0 items-center justify-center rounded-full",
+                          meta?.tint ?? "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        <TopicIcon className="size-4" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-medium">{topic.topic}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {topic.count} reviews
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                className="mt-4 w-full border-t pt-3.5 text-left text-sm font-medium text-primary hover:underline"
+              >
+                View All Topics
+              </button>
             </CardContent>
           </Card>
 
-          <Card className="border-primary/30 bg-accent/40">
+          {/* Share promo */}
+          <Card className="border-primary/20 bg-gradient-to-br from-blue-50 to-accent/50">
             <CardContent className="p-5">
-              <p className="font-semibold">Share Your Reviews</p>
+              <p className="font-semibold">Share Your Review</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Showcase your ratings on your website and proposals.
+                Help others make informed decisions about their next contractor.
               </p>
-              <Button variant="outline" size="sm" className="mt-4 rounded-full">
-                <Share2 className="size-4" />
-                Share
+              <Button
+                variant="outline"
+                className="mt-4 w-full border-primary/40 bg-background text-primary hover:bg-accent hover:text-primary"
+              >
+                <PenSquare className="size-4" />
+                Write a Review
               </Button>
             </CardContent>
           </Card>

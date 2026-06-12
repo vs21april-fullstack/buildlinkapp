@@ -1,73 +1,186 @@
 import {
+  ArrowRight,
   Bell,
   CheckCircle2,
+  Circle,
   History,
   KeyRound,
   Laptop,
+  Monitor,
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { activeSessions } from "@/lib/mock-data";
 
+import { SettingsSidebar } from "./settings-sidebar";
+
 const securityTips = [
-  "Keep your account secure with 2FA",
-  "Use a strong, unique password",
-  "Review active sessions regularly",
-  "Don't share your login credentials",
-  "Sign out on shared devices",
-];
+  { tip: "Use a strong, unique password", done: true },
+  { tip: "Enable two-factor authentication", done: true },
+  { tip: "Don't share your login information", done: false },
+  { tip: "Review active sessions regularly", done: false },
+  { tip: "Sign out of unused devices", done: false },
+] as const;
+
+function sessionIcon(device: string) {
+  if (device.includes("iPhone")) return Smartphone;
+  if (device.includes("MacBook")) return Laptop;
+  return Monitor;
+}
 
 export function SecurityTab() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
       <div className="space-y-6">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader>
             <CardTitle className="text-base">Security</CardTitle>
-            <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700">
-              Your account is secured
-            </Badge>
+            <CardDescription>
+              Manage your password and keep your account secure.
+            </CardDescription>
+            <CardAction>
+              <Badge
+                variant="secondary"
+                className="rounded-full bg-emerald-50 text-emerald-700"
+              >
+                <CheckCircle2 className="size-3" />
+                Your account is secured
+              </Badge>
+            </CardAction>
           </CardHeader>
           <CardContent className="space-y-3">
+            {/* Change Password */}
             <div className="flex items-center gap-3 rounded-xl border p-4">
-              <KeyRound className="size-5 text-muted-foreground" />
-              <div className="flex-1">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <KeyRound className="size-4.5" />
+              </span>
+              <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">Change Password</p>
                 <p className="text-xs text-muted-foreground">
                   Last changed 3 months ago
                 </p>
               </div>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" className="shrink-0">
                 Change Password
               </Button>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border p-4">
-              <ShieldCheck className="size-5 text-emerald-600" />
-              <div className="flex-1">
-                <p className="flex items-center gap-2 text-sm font-medium">
-                  Two-Factor Authentication (2FA)
-                  <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700">
-                    Enabled
-                  </Badge>
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Using Google Authenticator
-                </p>
+            {/* Two-Factor Authentication */}
+            <div className="rounded-xl border p-4">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                  <ShieldCheck className="size-4.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+                    Two-Factor Authentication (2FA)
+                    <Badge
+                      variant="secondary"
+                      className="rounded-full bg-emerald-50 text-emerald-700"
+                    >
+                      Enabled
+                    </Badge>
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Your account is protected with an authenticator app
+                  </p>
+                </div>
+                <Button variant="outline" size="sm" className="shrink-0">
+                  Manage 2FA
+                </Button>
               </div>
-              <Button variant="outline" size="sm">
-                Manage 2FA
-              </Button>
+              <div className="mt-3 flex items-center gap-3 rounded-lg bg-muted/50 p-3 sm:ml-12">
+                <Smartphone className="size-4 shrink-0 text-muted-foreground" />
+                <div>
+                  <p className="text-sm font-medium">Authenticator App</p>
+                  <p className="text-xs text-muted-foreground">
+                    Using Google Authenticator
+                  </p>
+                </div>
+              </div>
             </div>
 
+            {/* Active Sessions */}
+            <div className="rounded-xl border p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-medium">Active Sessions</p>
+                  <p className="text-xs text-muted-foreground">
+                    View and manage devices signed in to your account
+                  </p>
+                </div>
+                <Button variant="outline" size="sm" className="shrink-0">
+                  View Sessions
+                </Button>
+              </div>
+              <div className="mt-3 divide-y">
+                {activeSessions.map((session) => {
+                  const Icon = sessionIcon(session.device);
+                  return (
+                    <div
+                      key={session.device}
+                      className="flex items-center gap-3 py-3 last:pb-0"
+                    >
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                        <Icon className="size-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+                          {session.device}
+                          {session.current && (
+                            <Badge
+                              variant="secondary"
+                              className="rounded-full bg-emerald-50 text-emerald-700"
+                            >
+                              Current session
+                            </Badge>
+                          )}
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {session.location}
+                        </p>
+                      </div>
+                      {session.current ? (
+                        <span className="shrink-0 text-xs text-muted-foreground">
+                          Now
+                        </span>
+                      ) : (
+                        <div className="flex shrink-0 flex-col items-end gap-0.5">
+                          <span className="text-xs text-muted-foreground">
+                            {session.lastActive}
+                          </span>
+                          <button
+                            type="button"
+                            className="text-xs font-medium text-destructive hover:underline"
+                          >
+                            Sign out
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Login Alerts */}
             <div className="flex items-center gap-3 rounded-xl border p-4">
-              <Bell className="size-5 text-muted-foreground" />
-              <div className="flex-1">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                <Bell className="size-4.5" />
+              </span>
+              <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">Login Alerts</p>
                 <p className="text-xs text-muted-foreground">
                   Get notified of new sign-ins to your account
@@ -75,90 +188,55 @@ export function SecurityTab() {
               </div>
               <Switch defaultChecked />
             </div>
-          </CardContent>
-        </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-base">Active Sessions</CardTitle>
-            <Button variant="ghost" size="sm">
-              View All Sessions
-            </Button>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {activeSessions.map((session) => (
-              <div
-                key={session.device}
-                className="flex items-center gap-3 rounded-xl border p-4"
-              >
-                {session.device.includes("iPhone") ? (
-                  <Smartphone className="size-5 text-muted-foreground" />
-                ) : (
-                  <Laptop className="size-5 text-muted-foreground" />
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                    {session.device}
-                    {session.current && (
-                      <Badge variant="secondary" className="rounded-full bg-blue-50 text-blue-700">
-                        Current session
-                      </Badge>
-                    )}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {session.location} · {session.lastActive}
-                  </p>
-                </div>
-                {!session.current && (
-                  <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
-                    Sign out
-                  </Button>
-                )}
+            {/* Recent Security Activity */}
+            <div className="flex items-center gap-3 rounded-xl border p-4">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                <History className="size-4.5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium">Recent Security Activity</p>
+                <p className="text-xs text-muted-foreground">
+                  Review sign-ins, password changes, and security events
+                </p>
               </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <History className="size-4 text-muted-foreground" />
-              Recent Security Activity
-            </CardTitle>
-            <Button variant="ghost" size="sm">
-              View Activity
-            </Button>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            {[
-              ["Successful sign-in from Windows · Chrome", "Today, 8:14 AM"],
-              ["Password verified for billing change", "Apr 15, 2026"],
-              ["New device signed in — iPhone 14 Pro", "Apr 10, 2026"],
-            ].map(([event, time]) => (
-              <div key={event} className="flex justify-between gap-4">
-                <span className="text-muted-foreground">{event}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{time}</span>
-              </div>
-            ))}
+              <Button variant="outline" size="sm" className="shrink-0">
+                View Activity
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="space-y-6">
+      <SettingsSidebar>
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Security Tips</CardTitle>
+            <CardDescription className="text-xs">
+              Keep your account secure with these tips.
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {securityTips.map((tip) => (
+            {securityTips.map(({ tip, done }) => (
               <p key={tip} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                {done ? (
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                ) : (
+                  <Circle className="mt-0.5 size-4 shrink-0 text-muted-foreground/50" />
+                )}
                 {tip}
               </p>
             ))}
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-primary hover:underline"
+            >
+              Learn more about account security
+              <ArrowRight className="size-3.5" />
+            </button>
           </CardContent>
         </Card>
-      </div>
+      </SettingsSidebar>
     </div>
   );
 }

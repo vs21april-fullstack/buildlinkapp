@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - img "CrewUp — a Robb Building Materials co." [ref=e4]
+    - generic [ref=e6]: Loading CrewUp…
+  - alert [ref=e7]
+  - dialog "Cookie consent" [ref=e8]:
+    - img [ref=e10]
+    - paragraph [ref=e12]:
+      - text: We use cookies to improve your experience and analyze site traffic. By clicking "Accept", you agree to our use of cookies. See our
+      - link "Privacy Policy" [ref=e13] [cursor=pointer]:
+        - /url: /#
+      - text: .
+    - generic [ref=e14]:
+      - button "Decline" [ref=e15]
+      - button "Accept" [ref=e16]

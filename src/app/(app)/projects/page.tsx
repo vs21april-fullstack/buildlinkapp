@@ -73,8 +73,8 @@ export default function ProjectsPage() {
               </div>
 
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <DollarSign className="size-3.5" />
+                <span className="flex items-center gap-1 font-medium text-foreground">
+                  <DollarSign className="size-3.5 text-muted-foreground" />
                   {project.budget}
                 </span>
                 <span className="flex items-center gap-1">
@@ -92,8 +92,8 @@ export default function ProjectsPage() {
               </div>
 
               <div className="flex items-center justify-between border-t pt-3 text-sm">
-                <span className="flex items-center gap-1.5 text-muted-foreground">
-                  <FileText className="size-3.5" />
+                <span className="flex items-center gap-1.5 font-medium">
+                  <FileText className="size-3.5 text-primary" />
                   {project.proposals} proposals
                 </span>
                 <span className="text-xs text-muted-foreground">

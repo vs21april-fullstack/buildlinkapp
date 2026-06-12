@@ -1,29 +1,78 @@
 import {
-  AlertTriangle,
-  HelpCircle,
+  Camera,
+  ChevronRight,
   KeyRound,
   Link2,
-  Mail,
-  MessageCircle,
   Pencil,
   ShieldCheck,
   Trash2,
   UserX,
+  type LucideIcon,
 } from "lucide-react";
 
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { currentUser } from "@/lib/mock-data";
+import { cn } from "@/lib/utils";
 
-const emailPrefs = [
-  { label: "Project updates", defaultChecked: true },
-  { label: "New messages", defaultChecked: true },
-  { label: "Proposal activity", defaultChecked: true },
-  { label: "Marketing emails", defaultChecked: false },
+import { EmailPreferencesCard, SettingsSidebar } from "./settings-sidebar";
+
+const profileFields = [
+  { label: "Full Name", value: currentUser.name },
+  { label: "Email Address", value: currentUser.email },
+  { label: "Phone Number", value: currentUser.phone },
+  { label: "Company Name", value: currentUser.company },
+  { label: "Location", value: currentUser.location },
+  { label: "Business Type", value: currentUser.role },
+] as const;
+
+type AccountRow = {
+  icon: LucideIcon;
+  iconTint: string;
+  title: string;
+  description: string;
+  trailing?: "enabled" | "connected";
+  destructive?: boolean;
+};
+
+const accountRows: AccountRow[] = [
+  {
+    icon: KeyRound,
+    iconTint: "bg-blue-50 text-blue-600",
+    title: "Change Password",
+    description: "Update your password to keep your account secure",
+  },
+  {
+    icon: ShieldCheck,
+    iconTint: "bg-emerald-50 text-emerald-600",
+    title: "Two-Factor Authentication",
+    description: "Add an extra layer of security to your account",
+    trailing: "enabled",
+  },
+  {
+    icon: Link2,
+    iconTint: "bg-violet-50 text-violet-600",
+    title: "Connected Accounts",
+    description: "Manage your connected third-party accounts",
+    trailing: "connected",
+  },
+  {
+    icon: UserX,
+    iconTint: "bg-amber-50 text-amber-600",
+    title: "Deactivate Account",
+    description: "Temporarily deactivate your account",
+  },
+  {
+    icon: Trash2,
+    iconTint: "bg-red-50 text-red-600",
+    title: "Delete Account",
+    description: "Permanently delete your account and data",
+    destructive: true,
+  },
 ];
 
 export function AccountTab() {
@@ -31,38 +80,42 @@ export function AccountTab() {
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
       <div className="space-y-6">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader>
             <CardTitle className="text-base">Profile Information</CardTitle>
-            <Button variant="outline" size="sm">
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-col gap-6 sm:flex-row">
+              <div className="shrink-0">
+                <div className="relative w-fit">
+                  <Avatar className="size-20">
+                    <AvatarFallback className="bg-navy text-lg font-bold text-white">
+                      {currentUser.initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <button
+                    type="button"
+                    aria-label="Change profile photo"
+                    className="absolute -right-0.5 -bottom-0.5 flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-card transition-opacity hover:opacity-90"
+                  >
+                    <Camera className="size-3.5" />
+                  </button>
+                </div>
+              </div>
+              <div className="grid flex-1 gap-5 sm:grid-cols-2">
+                {profileFields.map((field) => (
+                  <div key={field.label} className="space-y-2">
+                    <Label className="text-xs text-muted-foreground">
+                      {field.label}
+                    </Label>
+                    <Input defaultValue={field.value} readOnly />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Button variant="outline" size="sm" className="mt-5">
               <Pencil className="size-3.5" />
               Edit Profile
             </Button>
-          </CardHeader>
-          <CardContent className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label>Full Name</Label>
-              <Input defaultValue={currentUser.name} readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label>Email Address</Label>
-              <Input defaultValue={currentUser.email} readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label>Phone Number</Label>
-              <Input defaultValue={currentUser.phone} readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label>Company Name</Label>
-              <Input defaultValue={currentUser.company} readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label>Location</Label>
-              <Input defaultValue={currentUser.location} readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label>Business Type</Label>
-              <Input defaultValue={currentUser.role} readOnly />
-            </div>
           </CardContent>
         </Card>
 
@@ -70,144 +123,57 @@ export function AccountTab() {
           <CardHeader>
             <CardTitle className="text-base">Account Settings</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center gap-3 rounded-xl border p-4">
-              <KeyRound className="size-5 text-muted-foreground" />
-              <div className="flex-1">
-                <p className="text-sm font-medium">Change Password</p>
-                <p className="text-xs text-muted-foreground">
-                  Update your password to keep your account secure
-                </p>
-              </div>
-              <Button variant="outline" size="sm">
-                Change
-              </Button>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border p-4">
-              <ShieldCheck className="size-5 text-emerald-600" />
-              <div className="flex-1">
-                <p className="text-sm font-medium">Two-Factor Authentication</p>
-                <p className="text-xs text-muted-foreground">
-                  Add an extra layer of security to your account
-                </p>
-              </div>
-              <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700">
-                Enabled
-              </Badge>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border p-4">
-              <Link2 className="size-5 text-muted-foreground" />
-              <div className="flex-1">
-                <p className="text-sm font-medium">Connected Accounts</p>
-                <p className="text-xs text-muted-foreground">
-                  Manage your connected third-party accounts
-                </p>
-              </div>
-              <Badge variant="secondary" className="rounded-full">
-                2 Connected
-              </Badge>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
-              <UserX className="size-5 text-amber-600" />
-              <div className="flex-1">
-                <p className="text-sm font-medium">Deactivate Account</p>
-                <p className="text-xs text-muted-foreground">
-                  Temporarily deactivate your account
-                </p>
-              </div>
-              <Button variant="outline" size="sm">
-                Deactivate
-              </Button>
-            </div>
-            <div className="flex items-center gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4">
-              <Trash2 className="size-5 text-destructive" />
-              <div className="flex-1">
-                <p className="text-sm font-medium text-destructive">
-                  Delete Account
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Permanently delete your account and data
-                </p>
-              </div>
-              <Button variant="destructive" size="sm">
-                Delete
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Account Overview</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <dl className="space-y-3 text-sm">
-              {(
-                [
-                  ["Member Since", currentUser.memberSince],
-                  ["Projects Created", "18"],
-                  ["Reviews Written", "10"],
-                  ["Items Saved", "24"],
-                ] as const
-              ).map(([label, value]) => (
-                <div key={label} className="flex justify-between">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="font-semibold">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Email Preferences</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {emailPrefs.map((pref) => (
-              <div key={pref.label} className="flex items-center justify-between">
-                <span className="text-sm">{pref.label}</span>
-                <Switch defaultChecked={pref.defaultChecked} />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Help & Support</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            {(
-              [
-                [HelpCircle, "Help Center"],
-                [MessageCircle, "Contact Support"],
-                [Mail, "Provide Feedback"],
-              ] as const
-            ).map(([Icon, label]) => (
+          <CardContent className="divide-y">
+            {accountRows.map((row) => (
               <button
-                key={label}
+                key={row.title}
                 type="button"
-                className="flex w-full items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                className="group flex w-full items-center gap-3 px-1 py-3.5 text-left transition-colors first:pt-1 last:pb-1 hover:bg-muted/40"
               >
-                <Icon className="size-4" />
-                {label}
+                <span
+                  className={cn(
+                    "flex size-9 shrink-0 items-center justify-center rounded-lg",
+                    row.iconTint,
+                  )}
+                >
+                  <row.icon className="size-4.5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span
+                    className={cn(
+                      "block text-sm font-medium",
+                      row.destructive && "text-destructive",
+                    )}
+                  >
+                    {row.title}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {row.description}
+                  </span>
+                </span>
+                {row.trailing === "enabled" && (
+                  <Badge
+                    variant="secondary"
+                    className="rounded-full bg-emerald-50 text-emerald-700"
+                  >
+                    Enabled
+                  </Badge>
+                )}
+                {row.trailing === "connected" && (
+                  <span className="text-xs text-muted-foreground">
+                    3 Connected
+                  </span>
+                )}
+                <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </button>
             ))}
           </CardContent>
         </Card>
-
-        <Card className="border-amber-200 bg-amber-50/60">
-          <CardContent className="flex gap-3 p-4">
-            <AlertTriangle className="size-4 shrink-0 text-amber-600" />
-            <p className="text-xs text-amber-800">
-              Account changes here are demo-only until the backend milestone.
-            </p>
-          </CardContent>
-        </Card>
       </div>
+
+      <SettingsSidebar>
+        <EmailPreferencesCard />
+      </SettingsSidebar>
     </div>
   );
 }

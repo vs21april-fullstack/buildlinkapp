@@ -21,6 +21,13 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { currentUser } from "@/lib/mock-data";
 import { createClient } from "@/lib/supabase/client";
 
+// Fail soft when Supabase env vars are not configured, matching proxy.ts:
+// the app shell still renders with mock identity and auth calls are skipped.
+const hasSupabaseEnv = Boolean(
+  process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+);
+
 export function Topbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const router = useRouter();
@@ -28,6 +35,7 @@ export function Topbar() {
   const [displayRole, setDisplayRole] = useState(currentUser.role);
 
   useEffect(() => {
+    if (!hasSupabaseEnv) return;
     const supabase = createClient();
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) return;
@@ -53,8 +61,10 @@ export function Topbar() {
     .toUpperCase();
 
   const handleLogout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    if (hasSupabaseEnv) {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    }
     router.push("/login");
     router.refresh();
   };

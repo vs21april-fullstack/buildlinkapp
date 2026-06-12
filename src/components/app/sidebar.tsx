@@ -9,14 +9,22 @@ import { navItems } from "@/components/app/nav-items";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
+// Fail soft when Supabase env vars are not configured, matching proxy.ts.
+const hasSupabaseEnv = Boolean(
+  process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+);
+
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
 
   const handleLogout = async () => {
     onNavigate?.();
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    if (hasSupabaseEnv) {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    }
     router.push("/login");
     router.refresh();
   };
