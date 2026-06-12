@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
 type LogoVariant = "dark" | "light";
@@ -10,33 +12,24 @@ export function LogoMark({
   variant?: LogoVariant;
 }) {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-      className={cn("size-9", className)}
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center",
+        // The mark's black "C" needs a light surface on dark backgrounds.
+        variant === "light" && "rounded-lg bg-white p-1",
+        "size-9",
+        className,
+      )}
     >
-      <rect
-        width="40"
-        height="40"
-        rx="10"
-        fill={variant === "dark" ? "var(--navy)" : "#ffffff"}
+      <Image
+        src="/brand/crewup-mark.png"
+        alt=""
+        aria-hidden="true"
+        width={48}
+        height={48}
+        className="size-full object-contain"
       />
-      <path
-        d="M12 26 L20 14 L28 26"
-        stroke="var(--brand-orange)"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14.5 30 L20 22 L25.5 30"
-        stroke="oklch(0.62 0.21 262.7)"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    </span>
   );
 }
 
