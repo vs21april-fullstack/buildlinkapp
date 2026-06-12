@@ -22,12 +22,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { contractors, reviews, reviewStats, type Contractor } from "@/lib/mock-data";
+import { getContractor, getReviews } from "@/lib/data";
+import type { Contractor, Review } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function generateStaticParams() {
-  return contractors.map((c) => ({ id: c.id }));
-}
 
 export async function generateMetadata({
   params,
@@ -35,7 +33,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const contractor = contractors.find((c) => c.id === id);
+  const contractor = await getContractor(id);
   return { title: contractor?.name ?? "Contractor" };
 }
 
@@ -78,7 +76,7 @@ function ServicesList({ services }: { services: string[] }) {
   );
 }
 
-function ReviewSnippet({ review }: { review: (typeof reviews)[number] }) {
+function ReviewSnippet({ review }: { review: Review }) {
   return (
     <div>
       <div className="flex items-center gap-3">
@@ -111,8 +109,17 @@ export default async function ContractorProfilePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const contractor = contractors.find((c) => c.id === id);
+  const [contractor, reviews] = await Promise.all([
+    getContractor(id),
+    getReviews(),
+  ]);
   if (!contractor) notFound();
+
+  const ratingBreakdown = [5, 4, 3, 2, 1].map((stars) => ({
+    stars,
+    count: reviews.filter((r) => Math.round(r.rating) === stars).length,
+  }));
+  const totalReviews = reviews.length;
 
   const businessInfo: [string, string][] = [
     ["Founded", String(contractor.founded)],
@@ -528,7 +535,7 @@ export default async function ContractorProfilePage({
                 </div>
               </div>
               <div className="space-y-1.5">
-                {reviewStats.breakdown.map((row) => (
+                {ratingBreakdown.map((row) => (
                   <div key={row.stars} className="flex items-center gap-2">
                     <span className="w-3 text-xs font-medium text-muted-foreground">
                       {row.stars}
@@ -537,7 +544,7 @@ export default async function ContractorProfilePage({
                       <div
                         className="h-full rounded-full bg-amber-400"
                         style={{
-                          width: `${Math.round((row.count / reviewStats.total) * 100)}%`,
+                          width: totalReviews > 0 ? `${Math.round((row.count / totalReviews) * 100)}%` : "0%",
                         }}
                       />
                     </div>

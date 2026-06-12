@@ -34,7 +34,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { allTrades, budgetRanges } from "@/lib/mock-data";
+import { publishProject, uploadProjectFile } from "@/lib/actions";
+import type { PublishProjectInput } from "@/lib/actions";
+import { allTrades, budgetRanges } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 const projectSchema = z.object({
@@ -78,7 +80,7 @@ const stepFields: Record<number, (keyof ProjectValues)[]> = {
 
 const DESCRIPTION_LIMIT = 1000;
 
-type UploadedFile = { name: string; size: string };
+type UploadedFile = { name: string; size: string; file: File };
 
 function formatBytes(bytes: number) {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -157,6 +159,7 @@ export default function NewProjectPage() {
     const incoming = Array.from(list).map((file) => ({
       name: file.name,
       size: formatBytes(file.size),
+      file,
     }));
     setFiles((current) => [
       ...current,
@@ -164,9 +167,37 @@ export default function NewProjectPage() {
     ]);
   };
 
-  const onSubmit = async () => {
-    // Frontend-only for this milestone — publishing wires up with the backend.
-    await new Promise((resolve) => setTimeout(resolve, 900));
+  const onSubmit = async (data: ProjectValues) => {
+    const timeline = `${formatDate(data.startDate)} – ${formatDate(data.endDate)}`;
+    const fileMeta = files.map((f) => ({
+      name: f.name,
+      type: f.file.type || "application/octet-stream",
+      size: f.size,
+    }));
+
+    const input: PublishProjectInput = {
+      name: data.name,
+      location: data.location,
+      type: data.type,
+      budget: data.budget,
+      timeline,
+      trades: data.trades,
+      description: data.description,
+      files: fileMeta,
+    };
+
+    const result = await publishProject(input);
+    if (!result.ok) {
+      console.error("Failed to publish project:", result.error);
+      return;
+    }
+
+    for (const fileItem of files) {
+      const fd = new FormData();
+      fd.append("file", fileItem.file);
+      await uploadProjectFile(result.id, fd);
+    }
+
     setPublished(true);
     setTimeout(() => router.push("/projects"), 1600);
   };

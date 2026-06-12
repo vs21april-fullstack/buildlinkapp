@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Award,
-  BadgeCheck,
   CircleDollarSign,
   Clock,
   Home,
@@ -15,7 +14,6 @@ import { StarRating } from "@/components/app/star-rating";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getReviews } from "@/lib/data";
-import { myProfile } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 import { ReviewsExplorer } from "./reviews-explorer";
@@ -98,20 +96,10 @@ export default async function ReviewsPage() {
             <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center">
               <ProBuildLogo className="size-24" />
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-bold">{myProfile.company}</h2>
-                  {myProfile.verified && (
-                    <BadgeCheck className="size-5 shrink-0 fill-primary text-white" />
-                  )}
-                </div>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  {myProfile.trades.join(", ")}
-                </p>
+                <h2 className="text-lg font-bold">My Business</h2>
                 <p className="mt-1.5 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
                   <MapPin className="size-3.5 shrink-0" />
-                  {myProfile.location}
-                  <span className="px-0.5">·</span>
-                  {myProfile.phone}
+                  Your Location
                 </p>
               </div>
               <div className="flex shrink-0 flex-col items-center gap-1">

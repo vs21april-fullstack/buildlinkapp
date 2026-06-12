@@ -24,10 +24,10 @@ import {
   getContractors,
   getConversations,
   getCurrentProfile,
+  getDashboardStats,
   getProjects,
   getSavedData,
 } from "@/lib/data";
-import { currentUser, dashboardStats } from "@/lib/mock-data";
 
 export const metadata = {
   title: "Dashboard",
@@ -52,13 +52,14 @@ function SectionLink({ href, label = "View All" }: { href: string; label?: strin
 }
 
 export default async function DashboardPage() {
-  const [allProjects, allConversations, savedData, allContractors, profile] =
+  const [allProjects, allConversations, savedData, allContractors, profile, stats] =
     await Promise.all([
       getProjects(),
       getConversations(),
       getSavedData(),
       getContractors(),
       getCurrentProfile(),
+      getDashboardStats(),
     ]);
 
   const recentProjects = allProjects.slice(0, 3).map((p) => ({
@@ -97,9 +98,38 @@ export default async function DashboardPage() {
       ? `/contractors/${id}`
       : "/contractors";
 
-  const firstName = profile
-    ? profile.fullName.split(" ")[0] || currentUser.firstName
-    : currentUser.firstName;
+  const firstName = profile?.fullName?.split(" ")[0] || "there";
+
+  const statCards = [
+    {
+      key: "active" as const,
+      value: stats.activeProjects,
+      label: "Active Projects",
+      href: "/projects",
+      linkLabel: "View Projects",
+    },
+    {
+      key: "proposals" as const,
+      value: stats.proposalsReceived,
+      label: "Proposals Received",
+      href: "/projects",
+      linkLabel: "Review Proposals",
+    },
+    {
+      key: "ongoing" as const,
+      value: stats.ongoingJobs,
+      label: "Ongoing Jobs",
+      href: "/projects",
+      linkLabel: "Track Progress",
+    },
+    {
+      key: "completed" as const,
+      value: stats.completedJobs,
+      label: "Completed Jobs",
+      href: "/projects",
+      linkLabel: "View History",
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -123,7 +153,7 @@ export default async function DashboardPage() {
 
       {/* Stats */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {dashboardStats.map((stat) => {
+        {statCards.map((stat) => {
           const style = statStyles[stat.key];
           return (
             <Card key={stat.key} className="transition-shadow hover:shadow-md">

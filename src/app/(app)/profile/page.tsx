@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
-  BadgeCheck,
   Briefcase,
   CheckCircle2,
   Eye,
@@ -22,12 +21,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { contractors, myProfile, reviews, reviewStats } from "@/lib/mock-data";
+import { getCurrentProfile, getDashboardStats, getReviews } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "My Profile" };
-
-const proBuild = contractors[0];
 
 /* Local display data not present in mock-data ---------------------- */
 
@@ -45,21 +42,21 @@ const recentProjects: RecentProject[] = [
     location: "Frisco, TX",
     value: "$125,000",
     status: "Completed",
-    image: proBuild.portfolio[0].image,
+    image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400&auto=format&fit=crop",
   },
   {
     title: "Warehouse Framing",
     location: "Dallas, TX",
     value: "$320,000",
     status: "In Progress",
-    image: proBuild.portfolio[1].image,
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&auto=format&fit=crop",
   },
   {
     title: "Parking Lot Concrete",
     location: "Plano, TX",
     value: "$85,000",
     status: "In Progress",
-    image: proBuild.portfolio[2].image,
+    image: "https://images.unsplash.com/photo-1590845947698-8924d7409b56?w=400&auto=format&fit=crop",
   },
 ];
 
@@ -111,7 +108,30 @@ function VerifiedCheck({ className }: { className?: string }) {
 
 /* Page --------------------------------------------------------------- */
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+  const [profile, reviews, dashStats] = await Promise.all([
+    getCurrentProfile(),
+    getReviews(),
+    getDashboardStats(),
+  ]);
+
+  const company = profile?.company || "My Company";
+  const memberSince = profile?.createdAt
+    ? new Date(profile.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" })
+    : "—";
+  const avgRating = reviews.length > 0
+    ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+    : 0;
+  const totalReviews = reviews.length;
+
+  const statistics = [
+    { label: "Profile Views", value: "—" },
+    { label: "Project Proposals", value: String(dashStats.proposalsReceived) },
+    { label: "Active Projects", value: String(dashStats.activeProjects) },
+    { label: "Completed Projects", value: String(dashStats.completedJobs) },
+    { label: "Average Rating", value: avgRating > 0 ? avgRating.toFixed(1) : "—" },
+  ];
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Page header */}
@@ -138,34 +158,22 @@ export default function ProfilePage() {
                 <ProBuildLogo className="size-28" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-xl font-bold">{myProfile.company}</h2>
-                    {myProfile.verified && (
-                      <BadgeCheck className="size-5 shrink-0 fill-primary text-white" />
-                    )}
+                    <h2 className="text-xl font-bold">{company}</h2>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {myProfile.trades.join(", ")}
+                    {profile?.accountType || ""}
                   </p>
                   <p className="mt-2 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
                     <MapPin className="size-3.5 shrink-0" />
-                    {myProfile.location}
-                    <span className="px-0.5">·</span>
-                    {myProfile.phone}
                   </p>
-                  <Link
-                    href={`https://${myProfile.website}`}
-                    className="mt-1.5 inline-block text-sm font-medium text-primary hover:underline"
-                  >
-                    {myProfile.website}
-                  </Link>
                 </div>
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4">
                 {(
                   [
-                    ["Licensed", proBuild.licensed],
-                    ["Insured", proBuild.insured],
-                    ["Bonded", proBuild.bonded],
+                    ["Licensed", false],
+                    ["Insured", false],
+                    ["Bonded", false],
                   ] as const
                 )
                   .filter(([, ok]) => ok)
@@ -207,7 +215,7 @@ export default function ProfilePage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    {myProfile.about}
+                    Complete your profile to add a business description.
                   </p>
                   <Button
                     variant="outline"
@@ -231,7 +239,7 @@ export default function ProfilePage() {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2.5">
-                    {myProfile.services.map((service) => (
+                    {([] as string[]).map((service) => (
                       <li key={service} className="flex items-center gap-2.5 text-sm">
                         <VerifiedCheck />
                         {service}
@@ -262,11 +270,11 @@ export default function ProfilePage() {
                 <CardContent className="space-y-5">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl font-extrabold">
-                      {reviewStats.average}
+                      {avgRating}
                     </span>
-                    <StarRating rating={reviewStats.average} />
+                    <StarRating rating={avgRating} />
                     <span className="text-sm text-muted-foreground">
-                      ({reviewStats.total} reviews)
+                      ({totalReviews} reviews)
                     </span>
                   </div>
                   <div className="space-y-4">
@@ -368,17 +376,17 @@ export default function ProfilePage() {
             <CardContent className="space-y-4 p-5">
               <div>
                 <p className="text-xs text-muted-foreground">Member Since</p>
-                <p className="mt-1 font-semibold">{myProfile.memberSince}</p>
+                <p className="mt-1 font-semibold">{memberSince}</p>
               </div>
               <div className="border-t pt-4">
                 <p className="text-xs text-muted-foreground">
                   Profile Completeness
                 </p>
                 <p className="mt-1 text-sm font-semibold text-emerald-600">
-                  {myProfile.completeness}% Complete
+                  78% Complete
                 </p>
                 <Progress
-                  value={myProfile.completeness}
+                  value={78}
                   className="mt-2 h-2 [&_[data-slot=progress-indicator]]:bg-emerald-500"
                 />
               </div>
@@ -392,7 +400,7 @@ export default function ProfilePage() {
             </CardHeader>
             <CardContent>
               <dl className="space-y-4">
-                {myProfile.statistics.map((stat) => {
+                {statistics.map((stat) => {
                   const meta = statMeta[stat.label];
                   const StatIcon = meta?.icon ?? Star;
                   return (
@@ -404,9 +412,9 @@ export default function ProfilePage() {
                         <dt className="text-sm font-medium">{stat.label}</dt>
                         {stat.label === "Average Rating" ? (
                           <dd className="mt-0.5 flex items-center gap-1.5">
-                            <StarRating rating={reviewStats.average} size="size-3" />
+                            <StarRating rating={avgRating} size="size-3" />
                             <span className="text-xs text-muted-foreground">
-                              ({reviewStats.total} reviews)
+                              ({totalReviews} reviews)
                             </span>
                           </dd>
                         ) : (

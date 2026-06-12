@@ -45,7 +45,6 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getConversations, getProject, getTeamMembers } from "@/lib/data";
-import { currentUser } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 import { ActivityItem } from "./activity-item";
@@ -230,7 +229,7 @@ export default async function ProjectDetailPage({
                 ["Project Type", project.type],
                 ["Budget", project.budget],
                 ["Proposals", `${project.proposals} Received`],
-                ["Created by", currentUser.name],
+                ["Created by", "—"],
               ] as const
             ).map(([label, value]) => (
               <div key={label}>

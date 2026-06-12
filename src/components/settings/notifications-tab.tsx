@@ -27,10 +27,60 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { notificationCategories } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 import { EmailPreferencesCard, SettingsSidebar } from "./settings-sidebar";
+
+const notificationCategories = [
+  {
+    key: "projects",
+    label: "Project updates",
+    description: "New activity, status changes, and updates to projects you're following",
+    email: true,
+    inApp: true,
+    push: true,
+  },
+  {
+    key: "messages",
+    label: "Messages",
+    description: "New messages from contractors and subcontractors",
+    email: true,
+    inApp: true,
+    push: true,
+  },
+  {
+    key: "proposals",
+    label: "Proposals & bids",
+    description: "New proposals, bids, and proposal activity",
+    email: true,
+    inApp: true,
+    push: false,
+  },
+  {
+    key: "reviews",
+    label: "Reviews & ratings",
+    description: "New reviews, replies, and rating updates",
+    email: false,
+    inApp: true,
+    push: false,
+  },
+  {
+    key: "security",
+    label: "Account & security",
+    description: "Security alerts, password changes, and account notifications",
+    email: true,
+    inApp: true,
+    push: true,
+  },
+  {
+    key: "marketing",
+    label: "Marketing & tips",
+    description: "Product updates, tips, and promotional emails",
+    email: false,
+    inApp: false,
+    push: false,
+  },
+];
 
 const categoryStyles: Record<string, { icon: LucideIcon; tint: string }> = {
   projects: { icon: Briefcase, tint: "bg-orange-50 text-orange-600" },

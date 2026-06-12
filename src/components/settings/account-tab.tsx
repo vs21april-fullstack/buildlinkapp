@@ -1,5 +1,4 @@
 import {
-  Camera,
   ChevronRight,
   KeyRound,
   Link2,
@@ -16,19 +15,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { currentUser } from "@/lib/mock-data";
+import { getCurrentProfile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
+import { AvatarUploadButton } from "./avatar-upload-button";
 import { EmailPreferencesCard, SettingsSidebar } from "./settings-sidebar";
-
-const profileFields = [
-  { label: "Full Name", value: currentUser.name },
-  { label: "Email Address", value: currentUser.email },
-  { label: "Phone Number", value: currentUser.phone },
-  { label: "Company Name", value: currentUser.company },
-  { label: "Location", value: currentUser.location },
-  { label: "Business Type", value: currentUser.role },
-] as const;
 
 type AccountRow = {
   icon: LucideIcon;
@@ -75,7 +66,22 @@ const accountRows: AccountRow[] = [
   },
 ];
 
-export function AccountTab() {
+export async function AccountTab() {
+  const profile = await getCurrentProfile();
+
+  const profileFields = [
+    { label: "Full Name", value: profile?.fullName || "" },
+    { label: "Email Address", value: profile?.email || "" },
+    { label: "Phone Number", value: "" },
+    { label: "Company Name", value: profile?.company || "" },
+    { label: "Location", value: "" },
+    { label: "Business Type", value: profile?.accountType || "" },
+  ];
+
+  const initials = profile?.fullName
+    ? profile.fullName.split(" ").map((w: string) => w[0]).slice(0, 2).join("").toUpperCase()
+    : "ME";
+
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
       <div className="space-y-6">
@@ -89,16 +95,10 @@ export function AccountTab() {
                 <div className="relative w-fit">
                   <Avatar className="size-20">
                     <AvatarFallback className="bg-navy text-lg font-bold text-white">
-                      {currentUser.initials}
+                      {initials}
                     </AvatarFallback>
                   </Avatar>
-                  <button
-                    type="button"
-                    aria-label="Change profile photo"
-                    className="absolute -right-0.5 -bottom-0.5 flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-card transition-opacity hover:opacity-90"
-                  >
-                    <Camera className="size-3.5" />
-                  </button>
+                  <AvatarUploadButton />
                 </div>
               </div>
               <div className="grid flex-1 gap-5 sm:grid-cols-2">

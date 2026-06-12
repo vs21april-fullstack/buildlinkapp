@@ -14,7 +14,7 @@ import {
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import type { ChatMessage, Conversation } from "@/lib/mock-data";
+import type { ChatMessage, Conversation } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type ChatThreadProps = {

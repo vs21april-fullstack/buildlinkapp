@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { Conversation } from "@/lib/mock-data";
+import type { Conversation } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const FILTER_TABS = ["Inbox", "Sent", "Archived"] as const;

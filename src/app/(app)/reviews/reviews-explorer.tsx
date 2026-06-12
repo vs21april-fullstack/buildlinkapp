@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { Review } from "@/lib/mock-data";
+import type { Review } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /* Local display data not present in mock-data ---------------------- */

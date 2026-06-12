@@ -23,7 +23,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { Contractor } from "@/lib/mock-data";
+import type { Contractor } from "@/lib/types";
 import type { SavedData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 

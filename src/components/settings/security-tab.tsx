@@ -22,9 +22,29 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
-import { activeSessions } from "@/lib/mock-data";
 
 import { SettingsSidebar } from "./settings-sidebar";
+
+const activeSessions = [
+  {
+    device: "Windows · Chrome",
+    location: "Dallas, TX · 192.168.1.24",
+    lastActive: "Current session",
+    current: true,
+  },
+  {
+    device: "iPhone 14 Pro · CrewUp App",
+    location: "Dallas, TX · 10.0.0.8",
+    lastActive: "2 hours ago",
+    current: false,
+  },
+  {
+    device: "MacBook Pro · Safari",
+    location: "Austin, TX · 172.16.4.91",
+    lastActive: "Apr 10, 2026",
+    current: false,
+  },
+];
 
 const securityTips = [
   { tip: "Use a strong, unique password", done: true },

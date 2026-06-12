@@ -25,7 +25,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { allTrades, type Contractor } from "@/lib/mock-data";
+import { allTrades } from "@/lib/config";
+import type { Contractor } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /* Display-only constants to mirror the mock catalog size */

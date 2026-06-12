@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { type Conversation, type ChatMessage } from "@/lib/mock-data";
+import type { Conversation, ChatMessage } from "@/lib/types";
 import { sendMessage as sendMessageAction } from "@/lib/actions";
 
 import { ChatThread } from "./chat-thread";

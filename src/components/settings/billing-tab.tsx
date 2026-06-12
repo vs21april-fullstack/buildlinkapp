@@ -28,9 +28,25 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { billingHistory, paymentMethods, planUsage } from "@/lib/mock-data";
-
 import { SettingsSidebar, type HelpLink } from "./settings-sidebar";
+
+const paymentMethods = [
+  { brand: "Visa", last4: "4242", expires: "12/26", isDefault: true },
+  { brand: "Mastercard", last4: "8835", expires: "08/25", isDefault: false },
+];
+
+const billingHistory = [
+  { date: "Apr 15, 2026", description: "Pro Plan — Monthly Subscription", amount: "$49.00", status: "Paid" },
+  { date: "Mar 15, 2026", description: "Pro Plan — Monthly Subscription", amount: "$49.00", status: "Paid" },
+  { date: "Feb 15, 2026", description: "Pro Plan — Monthly Subscription", amount: "$49.00", status: "Paid" },
+  { date: "Jan 15, 2026", description: "Pro Plan — Monthly Subscription", amount: "$49.00", status: "Paid" },
+];
+
+const planUsage = [
+  { label: "Active Projects", used: 12, limit: "Unlimited", percent: 35 },
+  { label: "Team Members", used: 3, limit: "5", percent: 60 },
+  { label: "Storage", used: 2.4, limit: "10 GB", percent: 24 },
+];
 
 const planFeatures = [
   "Unlimited projects",
