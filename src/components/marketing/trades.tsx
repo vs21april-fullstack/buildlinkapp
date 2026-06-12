@@ -70,8 +70,8 @@ export function Trades() {
         <div className="reveal-on-scroll relative order-1 lg:order-2">
           <div className="absolute -inset-3 rounded-3xl bg-brand-orange/15 blur-2xl" />
           <Image
-            src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&auto=format&fit=crop"
-            alt="Skilled tradesperson at work"
+            src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Contractors in hard hats reviewing plans on a job site"
             width={640}
             height={480}
             className="relative aspect-[4/3] w-full rounded-2xl border object-cover shadow-2xl"

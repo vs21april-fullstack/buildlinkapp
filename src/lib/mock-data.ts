@@ -240,7 +240,7 @@ export const contractors: Contractor[] = [
         trade: "Concrete",
         location: "Plano, TX",
         image:
-          "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&auto=format&fit=crop",
+          "https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
       {
         title: "Custom Home Framing",
@@ -430,7 +430,7 @@ export const contractors: Contractor[] = [
         trade: "Roofing",
         location: "Garland, TX",
         image:
-          "https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=800&auto=format&fit=crop",
+          "https://images.pexels.com/photos/8853502/pexels-photo-8853502.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
     ],
   },
@@ -470,7 +470,7 @@ export const contractors: Contractor[] = [
         trade: "HVAC",
         location: "Austin, TX",
         image:
-          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop",
+          "https://images.pexels.com/photos/2760241/pexels-photo-2760241.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
     ],
   },

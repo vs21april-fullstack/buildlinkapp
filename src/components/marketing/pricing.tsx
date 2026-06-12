@@ -82,7 +82,7 @@ export function Pricing() {
             <Card
               key={plan.name}
               className={cn(
-                "reveal-on-scroll relative flex flex-col transition-all duration-300 hover:-translate-y-1",
+                "reveal-on-scroll relative flex flex-col overflow-visible transition-all duration-300 hover:-translate-y-1",
                 plan.featured
                   ? "border-primary shadow-xl shadow-primary/15 lg:scale-[1.04]"
                   : "shadow-sm hover:shadow-lg",
