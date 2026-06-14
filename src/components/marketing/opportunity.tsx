@@ -41,15 +41,28 @@ export function Opportunity() {
 
           <ul className="mt-7 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {perks.map((perk) => (
-              <li
-                key={perk}
-                className="reveal-on-scroll flex items-center gap-3"
-              >
-                <CircleCheck className="size-5 shrink-0 text-primary brightness-150 saturate-150" />
-                <span className="text-sm font-medium text-white/90">
-                  {perk}
-                </span>
-              </li>
+             <li
+  key={perk}
+  className="reveal-on-scroll flex items-center gap-3"
+>
+  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary brightness-150 saturate-150">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="size-3 text-white"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  </span>
+  <span className="text-sm font-medium text-white/90">
+    {perk}
+  </span>
+</li>
             ))}
           </ul>
 
