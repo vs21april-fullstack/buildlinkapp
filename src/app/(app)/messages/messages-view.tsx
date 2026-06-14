@@ -18,7 +18,9 @@ type MessagesViewProps = {
 };
 
 export function MessagesView({ initialConversations }: MessagesViewProps) {
-  const [activeId, setActiveId] = useState(initialConversations[0].id);
+  const [activeId, setActiveId] = useState<string | null>(
+    initialConversations[0]?.id ?? null,
+  );
   const [search, setSearch] = useState("");
   const [extraMessages, setExtraMessages] = useState<Record<string, ChatMessage[]>>({});
 
@@ -32,10 +34,11 @@ export function MessagesView({ initialConversations }: MessagesViewProps) {
     );
   }, [search, initialConversations]);
 
-  const active = initialConversations.find((c) => c.id === activeId)!;
-  const thread = [...active.thread, ...(extraMessages[activeId] ?? [])];
+  const active = initialConversations.find((c) => c.id === activeId) ?? null;
+  const thread = active ? [...active.thread, ...(extraMessages[active.id] ?? [])] : [];
 
   const sendMessage = (text: string) => {
+    if (!activeId) return;
     setExtraMessages((prev) => ({
       ...prev,
       [activeId]: [
@@ -71,10 +74,21 @@ export function MessagesView({ initialConversations }: MessagesViewProps) {
         <ConversationList
           conversations={filtered}
           totalCount={TOTAL_CONVERSATIONS}
-          activeId={activeId}
+          activeId={activeId ?? ""}
           onSelect={setActiveId}
         />
-        <ChatThread conversation={active} thread={thread} onSend={sendMessage} />
+        {active ? (
+          <ChatThread conversation={active} thread={thread} onSend={sendMessage} />
+        ) : (
+          <div className="hidden min-w-0 flex-1 items-center justify-center border-l bg-muted/20 md:flex">
+            <div className="max-w-sm px-6 text-center">
+              <p className="text-base font-semibold">No conversations yet</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Your messages will appear here once you connect with contractors.
+              </p>
+            </div>
+          </div>
+        )}
       </Card>
 
       <p className="mt-3 text-xs text-muted-foreground md:hidden">

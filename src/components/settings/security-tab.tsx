@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 
+import { AccountOverviewCard } from "./account-overview-card";
 import { SettingsSidebar } from "./settings-sidebar";
 
 const activeSessions = [
@@ -228,35 +229,38 @@ export function SecurityTab() {
         </Card>
       </div>
 
-      <SettingsSidebar>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Security Tips</CardTitle>
-            <CardDescription className="text-xs">
-              Keep your account secure with these tips.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {securityTips.map(({ tip, done }) => (
-              <p key={tip} className="flex items-start gap-2 text-sm text-muted-foreground">
-                {done ? (
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-                ) : (
-                  <Circle className="mt-0.5 size-4 shrink-0 text-muted-foreground/50" />
-                )}
-                {tip}
-              </p>
-            ))}
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-primary hover:underline"
-            >
-              Learn more about account security
-              <ArrowRight className="size-3.5" />
-            </button>
-          </CardContent>
-        </Card>
-      </SettingsSidebar>
+      <div className="space-y-6">
+        <AccountOverviewCard />
+        <SettingsSidebar>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Security Tips</CardTitle>
+              <CardDescription className="text-xs">
+                Keep your account secure with these tips.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {securityTips.map(({ tip, done }) => (
+                <p key={tip} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  {done ? (
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                  ) : (
+                    <Circle className="mt-0.5 size-4 shrink-0 text-muted-foreground/50" />
+                  )}
+                  {tip}
+                </p>
+              ))}
+              <button
+                type="button"
+                className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-primary hover:underline"
+              >
+                Learn more about account security
+                <ArrowRight className="size-3.5" />
+              </button>
+            </CardContent>
+          </Card>
+        </SettingsSidebar>
+      </div>
     </div>
   );
 }

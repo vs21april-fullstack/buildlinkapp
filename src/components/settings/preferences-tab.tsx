@@ -20,6 +20,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 
+import { AccountOverviewCard } from "./account-overview-card";
 import { SettingsSidebar } from "./settings-sidebar";
 
 function PreferenceRow({
@@ -181,30 +182,33 @@ export function PreferencesTab() {
         </Card>
       </div>
 
-      <SettingsSidebar>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Preferences Summary</CardTitle>
-            <CardDescription className="text-xs">
-              Here&apos;s a quick look at your current preferences.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <dl className="space-y-3 text-sm">
-              {summaryRows.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4">
-                  <dt className="shrink-0 text-muted-foreground">{label}</dt>
-                  <dd className="truncate text-right font-medium">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Button variant="outline" size="sm" className="mt-5 w-full rounded-full">
-              <RotateCcw className="size-3.5" />
-              Reset to Defaults
-            </Button>
-          </CardContent>
-        </Card>
-      </SettingsSidebar>
+      <div className="space-y-6">
+        <AccountOverviewCard />
+        <SettingsSidebar>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Preferences Summary</CardTitle>
+              <CardDescription className="text-xs">
+                Here&apos;s a quick look at your current preferences.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <dl className="space-y-3 text-sm">
+                {summaryRows.map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4">
+                    <dt className="shrink-0 text-muted-foreground">{label}</dt>
+                    <dd className="truncate text-right font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button variant="outline" size="sm" className="mt-5 w-full rounded-full">
+                <RotateCcw className="size-3.5" />
+                Reset to Defaults
+              </Button>
+            </CardContent>
+          </Card>
+        </SettingsSidebar>
+      </div>
     </div>
   );
 }

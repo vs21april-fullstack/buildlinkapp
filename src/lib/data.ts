@@ -8,6 +8,7 @@ import type {
   Conversation,
   Project,
   Review,
+  TeamMember,
 } from "@/lib/types";
 
 /**
@@ -341,22 +342,6 @@ export async function getSavedData(): Promise<SavedData> {
     return emptySavedData;
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Team                                                                */
-/* ------------------------------------------------------------------ */
-
-export type TeamMember = {
-  name: string;
-  email: string;
-  initials: string;
-  tint: string;
-  role: string;
-  roleTint: string;
-  status: string;
-  projects: number;
-  joined: string;
-};
 
 export async function getTeamMembers(): Promise<TeamMember[]> {
   try {

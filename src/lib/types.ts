@@ -113,3 +113,15 @@ export type Review = {
     value: number;
   };
 };
+
+export type TeamMember = {
+  name: string;
+  email: string;
+  initials: string;
+  tint: string;
+  role: string;
+  roleTint: string;
+  status: string;
+  projects: number;
+  joined: string;
+};

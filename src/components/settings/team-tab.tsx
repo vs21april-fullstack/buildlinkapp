@@ -49,7 +49,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { TeamMember } from "@/lib/data";
+import type { TeamMember } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import { SettingsSidebar, type HelpLink } from "./settings-sidebar";

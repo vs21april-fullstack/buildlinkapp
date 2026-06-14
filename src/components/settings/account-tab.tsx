@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { getCurrentProfile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
+import { AccountOverviewCard } from "./account-overview-card";
 import { AvatarUploadButton } from "./avatar-upload-button";
 import { EmailPreferencesCard, SettingsSidebar } from "./settings-sidebar";
 
@@ -171,9 +172,12 @@ export async function AccountTab() {
         </Card>
       </div>
 
-      <SettingsSidebar>
-        <EmailPreferencesCard />
-      </SettingsSidebar>
+      <div className="space-y-6">
+        <AccountOverviewCard />
+        <SettingsSidebar>
+          <EmailPreferencesCard />
+        </SettingsSidebar>
+      </div>
     </div>
   );
 }

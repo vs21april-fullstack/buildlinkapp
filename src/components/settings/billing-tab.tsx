@@ -28,6 +28,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { AccountOverviewCard } from "./account-overview-card";
 import { SettingsSidebar, type HelpLink } from "./settings-sidebar";
 
 const paymentMethods = [
@@ -231,36 +232,39 @@ export function BillingTab() {
         </Card>
       </div>
 
-      <SettingsSidebar helpLinks={billingHelpLinks}>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Plan Usage</CardTitle>
-            <CardDescription className="text-xs">
-              Resets on May 15, 2026
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            {planUsage.map((item) => (
-              <div key={item.label}>
-                <div className="flex justify-between gap-2 text-sm">
-                  <span className="text-muted-foreground">{item.label}</span>
-                  <span className="font-medium">{usageDisplay(item)}</span>
+      <div className="space-y-6">
+        <AccountOverviewCard />
+        <SettingsSidebar helpLinks={billingHelpLinks}>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Plan Usage</CardTitle>
+              <CardDescription className="text-xs">
+                Resets on May 15, 2026
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              {planUsage.map((item) => (
+                <div key={item.label}>
+                  <div className="flex justify-between gap-2 text-sm">
+                    <span className="text-muted-foreground">{item.label}</span>
+                    <span className="font-medium">{usageDisplay(item)}</span>
+                  </div>
+                  {item.limit !== "Unlimited" && (
+                    <Progress value={item.percent} className="mt-1.5 h-2" />
+                  )}
                 </div>
-                {item.limit !== "Unlimited" && (
-                  <Progress value={item.percent} className="mt-1.5 h-2" />
-                )}
-              </div>
-            ))}
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-            >
-              View Usage Details
-              <ArrowRight className="size-3.5" />
-            </button>
-          </CardContent>
-        </Card>
-      </SettingsSidebar>
+              ))}
+              <button
+                type="button"
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+              >
+                View Usage Details
+                <ArrowRight className="size-3.5" />
+              </button>
+            </CardContent>
+          </Card>
+        </SettingsSidebar>
+      </div>
     </div>
   );
 }

@@ -29,6 +29,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
+import { AccountOverviewCard } from "./account-overview-card";
 import { EmailPreferencesCard, SettingsSidebar } from "./settings-sidebar";
 
 const notificationCategories = [
@@ -212,9 +213,12 @@ export function NotificationsTab() {
         </div>
       </div>
 
-      <SettingsSidebar>
-        <EmailPreferencesCard />
-      </SettingsSidebar>
+      <div className="space-y-6">
+        <AccountOverviewCard />
+        <SettingsSidebar>
+          <EmailPreferencesCard />
+        </SettingsSidebar>
+      </div>
     </div>
   );
 }
