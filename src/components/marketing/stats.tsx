@@ -9,22 +9,24 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className="bg-white pb-20 pt-14 sm:pb-24 sm:pt-16">
+    <section className="bg-white pb-20 pt-0 sm:pb-24 sm:pt-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal-on-scroll grid rounded-2xl border border-border/60 bg-white shadow-lg shadow-navy/5 max-sm:divide-y max-sm:divide-border/70 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-border/70">
+        <div className="reveal-on-scroll grid overflow-hidden rounded-lg border border-slate-200/80 bg-gray-100  max-sm:divide-y max-sm:divide-slate-200/80 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/80 px-6 py-5 lg:px-8 lg:py-6">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="group flex items-center gap-4 p-6 lg:p-7"
+              className="group flex items-center gap-4 px-6 lg:px-8"
             >
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-primary ring-1 ring-primary/10 transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                <stat.icon className="size-6" />
+              <span className="flex size-13 shrink-0 items-center justify-center rounded-full bg-primary/6 text-primary ring-1 ring-primary/8 transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                <stat.icon className="size-6 stroke-[1.9]" />
               </span>
-              <div>
-                <p className="text-2xl font-extrabold tracking-tight">
+              <div className="min-w-0">
+                <p className="text-[1.8rem] font-black leading-none tracking-[-0.04em] text-slate-950">
                   {stat.value}
                 </p>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
+                <p className="mt-1 text-sm font-medium leading-5 text-slate-600">
+                  {stat.label}
+                </p>
               </div>
             </div>
           ))}

@@ -133,7 +133,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-sm text-white/50">
-            © {new Date().getFullYear()} CrewUp.{" "}
+            &copy; {new Date().getFullYear()} CrewUp.{" "}
             <a
               href="https://robbm.com"
               target="_blank"

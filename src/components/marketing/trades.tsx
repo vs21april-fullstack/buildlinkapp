@@ -34,24 +34,24 @@ const trades = [
 
 export function Trades() {
   return (
-    <section id="find-contractors" className="bg-slate-50 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.45fr_1fr] lg:gap-16 lg:px-8">
+    <section id="find-contractors" className="bg-white py-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.3fr_0.9fr] lg:gap-14 lg:px-8">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wider text-primary">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
             Find Contractors
           </p>
-          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-black tracking-tight sm:text-4xl">
             Find Qualified Subcontractors Fast
           </h2>
-          <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
             Search trusted professionals across dozens of construction trades.
           </p>
 
-          <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          <div className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {trades.map((trade) => (
               <div
                 key={trade.label}
-                className="reveal-on-scroll flex flex-col items-center gap-3 rounded-xl border border-border/60 bg-white px-2 py-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                className="reveal-on-scroll flex flex-col items-center gap-3 rounded-xl border border-border/70 bg-white px-2 py-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <trade.icon className="size-7 text-primary" strokeWidth={1.5} />
                 <span className="text-xs font-medium">{trade.label}</span>
@@ -59,10 +59,10 @@ export function Trades() {
             ))}
           </div>
 
-          <div className="mt-9 flex justify-start">
+          <div className="mt-8 flex justify-center">
             <Button
               size="lg"
-              className="h-12 rounded-xl px-8 text-base font-semibold"
+              className="h-11 rounded-md px-7 text-base font-semibold"
               asChild
             >
               <Link href="/signup">Find Contractors</Link>
@@ -76,7 +76,7 @@ export function Trades() {
             alt="Two contractors in hi-vis vests and hard hats reviewing bids on a tablet"
             width={556}
             height={612}
-            className="w-full rounded-2xl object-cover shadow-2xl"
+            className="aspect-[0.92/1] w-full rounded-lg object-cover"
           />
         </div>
       </div>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 
@@ -54,54 +53,41 @@ const plans = [
 
 export function Pricing() {
   return (
-    <section
-      id="pricing"
-      className="relative isolate overflow-hidden bg-navy-deep py-16 sm:py-20"
-    >
-      <Image
-        src="/images/pricing-bg.jpg"
-        alt=""
-        aria-hidden="true"
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div aria-hidden="true" className="absolute inset-0 bg-navy-deep/92" />
-
+    <section id="pricing" className="bg-slate-100/70 py-12">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-wider text-primary brightness-150 saturate-150">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
             Pricing
           </p>
-          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
             Simple Pricing For Construction Professionals
           </h2>
-          <p className="mt-4 text-white/70">
+          <p className="mt-2 text-sm text-slate-600">
             No hidden fees. Upgrade when you&apos;re ready.
           </p>
         </div>
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-3">
           {plans.map((plan) => (
             <div
               key={plan.name}
               className={cn(
-                "reveal-on-scroll flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1",
+                "reveal-on-scroll flex flex-col overflow-hidden rounded-lg border bg-white transition-all duration-300 hover:-translate-y-1",
                 plan.featured
                   ? "border-primary shadow-xl shadow-primary/15 lg:scale-[1.02]"
-                  : "border-border/60 shadow-sm hover:shadow-lg",
+                  : "border-border/70 shadow-sm hover:shadow-lg",
               )}
             >
               {plan.featured && (
-                <div className="bg-primary py-2 text-center text-xs font-bold uppercase tracking-wider text-white">
+                <div className="bg-primary py-2 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-white">
                   Most Popular
                 </div>
               )}
-              <div className="flex flex-1 flex-col p-7 pt-8">
+              <div className="flex flex-1 flex-col px-6 py-5 lg:px-8 lg:py-6">
                 <div className="text-center">
                   <h3
                     className={cn(
-                      "text-sm font-bold uppercase tracking-widest",
+                      "text-xs font-bold uppercase tracking-[0.22em]",
                       plan.featured ? "text-primary" : "text-foreground",
                     )}
                   >
@@ -134,7 +120,7 @@ export function Pricing() {
 
                 <Button
                   className={cn(
-                    "mt-8 w-full rounded-xl font-semibold",
+                    "mt-8 h-11 w-full rounded-md font-semibold",
                     !plan.featured &&
                       "border-primary/60 bg-white text-primary hover:bg-primary/5 hover:text-primary",
                   )}

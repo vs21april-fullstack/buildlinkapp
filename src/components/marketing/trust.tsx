@@ -22,19 +22,19 @@ function Stars() {
 
 export function Trust() {
   return (
-    <section className="bg-white py-10 sm:py-12">
+    <section className="bg-white py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-sm font-bold uppercase tracking-wider text-primary">
           Trusted by Construction Professionals
         </p>
 
-        <div className="mt-10 grid gap-y-10 max-sm:grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-border/70 lg:grid-cols-4">
+        <div className="mt-8 grid gap-y-10 max-sm:grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-slate-200/80 lg:grid-cols-4">
           <div className="reveal-on-scroll flex flex-col items-center gap-2.5 px-4 text-center">
-            <span className="flex h-9 items-center">
-              <Stars />
-            </span>
-            <p className="text-2xl font-extrabold tracking-tight">4.9/5</p>
-            <p className="-mt-1.5 text-sm text-muted-foreground">
+            <Stars />
+            <p className="text-[1.8rem] font-black leading-none tracking-[-0.04em] text-slate-950">
+              4.9/5
+            </p>
+            <p className="mt-1 text-sm font-medium leading-5 text-slate-600">
               Average Rating
             </p>
           </div>
@@ -45,7 +45,7 @@ export function Trust() {
               className="reveal-on-scroll flex flex-col items-center gap-2.5 px-4 text-center"
             >
               <span className="flex h-9 items-center">
-                <stat.icon className="size-8 text-primary" />
+                <stat.icon className="size-13 text-primary" />
               </span>
               <p className="text-2xl font-extrabold tracking-tight">
                 {stat.value}
