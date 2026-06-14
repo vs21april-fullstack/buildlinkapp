@@ -1,5 +1,10 @@
+import {
+  FileSearch,
+  MessagesSquare,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
 import Image from "next/image";
-import { FileSearch, MessagesSquare, UserRound, UsersRound } from "lucide-react";
 
 const steps = [
   {
@@ -36,60 +41,49 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative isolate overflow-hidden py-16 sm:py-24"
+      className="relative isolate overflow-hidden py-16 sm:py-20"
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-blue-50/60"
-      />
-      {/* Faint blueprint grid */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.45]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--color-blue-100) 1px, transparent 1px), linear-gradient(to bottom, var(--color-blue-100) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent)",
-        }}
+        className="absolute inset-0 bg-white from-white via-slate-50/70 to-blue-50/60"
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        <div className="reveal-on-scroll">
-          <Image
-            src="/images/dashboard-preview.jpg"
-            alt="The CrewUp dashboard showing active projects, messages, saved contractors, and recent project activity"
-            width={1536}
-            height={1024}
-            className="w-full rounded-2xl border border-border/60 shadow-2xl shadow-navy/15"
-          />
-        </div>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12 lg:px-8">
+        <Image
+          src="/images/dashboard-preview.jpg"
+          alt="The CrewUp dashboard showing active projects, messages, saved contractors, and recent project activity"
+          width={1536}
+          height={1024}
+          className="w-full rounded-2xl border border-border/60 shadow-2xl shadow-navy/15"
+        />
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-wider text-primary">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
             How It Works
           </p>
-          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
             How CrewUp Works
           </h2>
-          <p className="mt-3 max-w-lg text-muted-foreground">
+          <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
             Whether you&apos;re hiring subcontractors or looking for your next
             project, CrewUp makes connecting simple.
           </p>
 
-          <ol className="mt-10 space-y-8">
+          <ol className="mt-9 space-y-6">
             {steps.map((step) => (
-              <li key={step.number} className="reveal-on-scroll flex gap-4">
-                <span className="flex size-7 shrink-0 items-center justify-center self-center rounded-full bg-primary text-xs font-bold text-white">
+              <li
+                key={step.number}
+                className="reveal-on-scroll flex gap-4 rounded-2xl border border-transparent px-1 py-1"
+              >
+                <span className="flex size-7 shrink-0 items-center justify-center self-center rounded-full bg-primary text-xs font-bold text-white shadow-sm shadow-primary/25">
                   {step.number}
                 </span>
-                <span className="flex size-12 shrink-0 items-center justify-center self-center rounded-full bg-muted text-foreground">
+                <span className="flex size-12 shrink-0 items-center justify-center self-center rounded-2xl bg-white text-foreground shadow-sm ring-1 ring-border/80">
                   <step.icon className="size-5.5" />
                 </span>
                 <div>
-                  <h3 className="font-semibold">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="font-semibold text-slate-950">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
                     {step.description}
                   </p>
                 </div>
