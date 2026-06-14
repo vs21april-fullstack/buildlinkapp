@@ -1,6 +1,6 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -15,47 +15,51 @@ const perks = [
 
 export function Opportunity() {
   return (
-    <section id="find-work" className="bg-navy py-20 text-white sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <section id="find-work" className="bg-navy py-12 text-white">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-8">
+        <div className="reveal-on-scroll">
+          <Image
+            src="/images/find-work.jpg"
+            alt="Subcontractor in a hard hat reviewing blueprints on a construction site"
+            width={762}
+            height={556}
+            className="aspect-[1.08/1] w-full rounded-lg object-cover"
+          />
+        </div>
+
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-orange">
-            For subcontractors
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary brightness-150 saturate-150">
+            Find Work
           </p>
-          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="reveal-on-scroll mt-3 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Find Your Next Opportunity
           </h2>
-          <p className="mt-4 max-w-lg leading-relaxed text-white/70">
-            Browse construction projects from verified general contractors
-            actively hiring skilled trades.
+          <p className="mt-3 max-w-md text-sm leading-7 text-white/74 sm:text-base">
+            Browse construction projects from contractors actively hiring
+            skilled trades.
           </p>
 
-          <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <ul className="mt-7 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {perks.map((perk) => (
-              <li key={perk} className="reveal-on-scroll flex items-center gap-3">
-                <CheckCircle2 className="size-5 shrink-0 text-brand-orange" />
-                <span className="text-sm font-medium text-white/90">{perk}</span>
+              <li
+                key={perk}
+                className="reveal-on-scroll flex items-center gap-3"
+              >
+                <CircleCheck className="size-5 shrink-0 text-primary brightness-150 saturate-150" />
+                <span className="text-sm font-medium text-white/90">
+                  {perk}
+                </span>
               </li>
             ))}
           </ul>
 
           <Button
             size="lg"
-            className="mt-10 h-12 rounded-full px-8 text-base font-semibold"
+            className="mt-9 h-11 rounded-md px-7 text-base font-semibold shadow-md shadow-primary/20"
             asChild
           >
             <Link href="/signup">Browse Jobs</Link>
           </Button>
-        </div>
-
-        <div className="reveal-on-scroll relative">
-          <div className="absolute -inset-3 rounded-3xl bg-primary/20 blur-2xl" />
-          <Image
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&auto=format&fit=crop"
-            alt="Subcontractor reviewing plans on a job site"
-            width={640}
-            height={480}
-            className="relative aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover shadow-2xl"
-          />
         </div>
       </div>
     </section>

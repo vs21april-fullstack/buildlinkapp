@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
@@ -14,38 +14,42 @@ import {
 } from "@/components/ui/sheet";
 
 const navLinks = [
-  { label: "How it Works", href: "#how-it-works" },
+  { label: "How It Works", href: "#how-it-works" },
   { label: "Find Work", href: "#find-work" },
   { label: "Find Contractors", href: "#find-contractors" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Resources", href: "#resources" },
+  { label: "Resources", href: "#resources", chevron: true },
 ];
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-white/92 backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="CrewUp home">
-          <Logo />
+          <Logo className="[&_span:first-child]:size-11 [&_span:last-child>span:first-child]:text-[2.1rem]" />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-9 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="flex items-center gap-1 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
             >
               {link.label}
+              {link.chevron && <ChevronDown className="size-3.5" />}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <Button variant="ghost" asChild>
+        <div className="hidden items-center gap-3 lg:flex">
+          <Button variant="ghost" className="font-semibold text-slate-800" asChild>
             <Link href="/login">Log In</Link>
           </Button>
-          <Button asChild>
+          <Button
+            className="h-10 rounded-xl px-6 font-semibold shadow-sm shadow-primary/20"
+            asChild
+          >
             <Link href="/signup">Sign Up</Link>
           </Button>
         </div>

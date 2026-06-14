@@ -1,12 +1,9 @@
-import { ComingSoon } from "@/components/app/coming-soon";
+import { getConversations } from "@/lib/data";
+import { MessagesView } from "./messages-view";
 
 export const metadata = { title: "Messages" };
 
-export default function MessagesPage() {
-  return (
-    <ComingSoon
-      title="Messages"
-      description="Real-time conversations with presence, read receipts, and file attachments — coming in the messaging milestone."
-    />
-  );
+export default async function MessagesPage() {
+  const conversations = await getConversations();
+  return <MessagesView initialConversations={conversations} />;
 }

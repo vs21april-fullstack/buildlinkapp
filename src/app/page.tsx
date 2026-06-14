@@ -6,6 +6,7 @@ import { Stats } from "@/components/marketing/stats";
 import { Opportunity } from "@/components/marketing/opportunity";
 import { Trades } from "@/components/marketing/trades";
 import { Pricing } from "@/components/marketing/pricing";
+import { Trust } from "@/components/marketing/trust";
 import { CallToAction } from "@/components/marketing/cta";
 import { Footer } from "@/components/marketing/footer";
 
@@ -21,6 +22,7 @@ export default function HomePage() {
         <Opportunity />
         <Trades />
         <Pricing />
+        <Trust />
         <CallToAction />
       </main>
       <Footer />

@@ -1,10 +1,10 @@
 import {
-  Briefcase,
-  CheckCircle2,
-  FileText,
-  MessageSquare,
+  FileSearch,
+  MessagesSquare,
   UserRound,
+  UsersRound,
 } from "lucide-react";
+import Image from "next/image";
 
 const steps = [
   {
@@ -12,149 +12,78 @@ const steps = [
     icon: UserRound,
     title: "Create Your Profile",
     description:
-      "Showcase your trade, experience, licenses, and service area in minutes.",
+      "Sign up as a contractor or subcontractor and showcase your trade, experience, licenses, insurance, and past work.",
   },
   {
     number: "2",
-    icon: FileText,
-    title: "Post or Find Projects",
+    icon: FileSearch,
+    title: "Post or Search Projects",
     description:
-      "Contractors post projects; subcontractors browse work that matches their skills.",
+      "Post upcoming jobs or browse opportunities that match your skills and service area.",
   },
   {
     number: "3",
-    icon: MessageSquare,
-    title: "Connect with the Right Pros",
+    icon: MessagesSquare,
+    title: "Connect With the Right Pros",
     description:
-      "Message directly, share documents, and submit proposals — all in one place.",
+      "Message, compare, and build trusted working relationships with qualified professionals.",
   },
   {
     number: "4",
-    icon: CheckCircle2,
-    title: "Build Together",
+    icon: UsersRound,
+    title: "Build Better Together",
     description:
-      "Hire with confidence, manage the work, and grow long-term partnerships.",
+      "Stay connected, fill labor gaps, win more work, and grow stronger project networks.",
   },
 ];
 
-const previewStats = [
-  { label: "Active Projects", value: "12", tint: "bg-blue-50 text-blue-600" },
-  { label: "Proposals", value: "8", tint: "bg-orange-50 text-orange-600" },
-  { label: "Ongoing Jobs", value: "5", tint: "bg-violet-50 text-violet-600" },
-  { label: "Completed", value: "24", tint: "bg-emerald-50 text-emerald-600" },
-];
-
-function DashboardPreview() {
-  return (
-    <div className="reveal-on-scroll relative">
-      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-primary/15 via-transparent to-brand-orange/15 blur-2xl" />
-      <div className="relative overflow-hidden rounded-2xl border bg-white shadow-2xl shadow-navy/10">
-        <div className="flex">
-          {/* Mini sidebar */}
-          <div className="hidden w-36 shrink-0 flex-col gap-1 bg-navy p-3 sm:flex">
-            <div className="mb-3 flex items-center gap-1.5 px-1">
-              <span className="size-4 rounded bg-brand-orange" />
-              <span className="text-[10px] font-bold tracking-wide text-white">
-                CREWUP
-              </span>
-            </div>
-            {["Dashboard", "Projects", "Find Contractors", "Messages", "Reviews"].map(
-              (item, i) => (
-                <span
-                  key={item}
-                  className={`rounded-md px-2 py-1.5 text-[10px] font-medium ${
-                    i === 0
-                      ? "bg-primary text-white"
-                      : "text-white/60"
-                  }`}
-                >
-                  {item}
-                </span>
-              ),
-            )}
-          </div>
-          {/* Mini content */}
-          <div className="flex-1 space-y-3 bg-slate-50 p-4">
-            <div>
-              <p className="text-xs font-semibold text-foreground">
-                Welcome back, John!
-              </p>
-              <p className="text-[10px] text-muted-foreground">
-                Here&apos;s what&apos;s happening with your projects.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-              {previewStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-lg border bg-white p-2.5 shadow-sm"
-                >
-                  <span
-                    className={`mb-1.5 flex size-6 items-center justify-center rounded-md text-[10px] font-bold ${stat.tint}`}
-                  >
-                    {stat.value}
-                  </span>
-                  <p className="text-[9px] font-medium text-muted-foreground">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="space-y-2 rounded-lg border bg-white p-3 shadow-sm">
-              <p className="text-[10px] font-semibold">Recent Projects</p>
-              {[
-                ["Warehouse Renovation", "Dallas, TX"],
-                ["Office Build-Out", "Austin, TX"],
-                ["Retail Store Remodel", "Houston, TX"],
-              ].map(([name, city]) => (
-                <div key={name} className="flex items-center gap-2">
-                  <span className="flex size-5 items-center justify-center rounded bg-accent text-primary">
-                    <Briefcase className="size-2.5" />
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-[9px] font-medium leading-tight">{name}</p>
-                    <p className="text-[8px] text-muted-foreground">{city}</p>
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[8px] font-medium text-emerald-600">
-                    Active
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-        <DashboardPreview />
+    <section
+      id="how-it-works"
+      className="relative isolate overflow-hidden py-16 sm:py-20"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-white from-white via-slate-50/70 to-blue-50/60"
+      />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12 lg:px-8">
+        <Image
+          src="/images/dashboard-preview.jpg"
+          alt="The CrewUp dashboard showing active projects, messages, saved contractors, and recent project activity"
+          width={1536}
+          height={1024}
+          className="w-full rounded-2xl border border-border/60 shadow-2xl shadow-navy/15"
+        />
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-            How it works
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            How It Works
           </p>
-          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
             How CrewUp Works
           </h2>
-          <p className="mt-3 max-w-lg text-muted-foreground">
-            Whether you&apos;re hiring crews or finding your next job, getting
-            started takes minutes — not weeks.
+          <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
+            Whether you&apos;re hiring subcontractors or looking for your next
+            project, CrewUp makes connecting simple.
           </p>
 
-          <ol className="mt-10 space-y-7">
+          <ol className="mt-9 space-y-6">
             {steps.map((step) => (
-              <li key={step.number} className="reveal-on-scroll flex gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white shadow-md shadow-primary/30">
+              <li
+                key={step.number}
+                className="reveal-on-scroll flex gap-4 rounded-2xl border border-transparent px-1 py-1"
+              >
+                <span className="flex size-7 shrink-0 items-center justify-center self-center rounded-full bg-primary text-xs font-bold text-white shadow-sm shadow-primary/25">
                   {step.number}
                 </span>
+                <span className="flex size-12 shrink-0 items-center justify-center self-center rounded-2xl bg-white text-foreground shadow-sm ring-1 ring-border/80">
+                  <step.icon className="size-5.5" />
+                </span>
                 <div>
-                  <h3 className="font-semibold">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="font-semibold text-slate-950">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
                     {step.description}
                   </p>
                 </div>

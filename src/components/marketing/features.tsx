@@ -1,58 +1,51 @@
 import {
-  Handshake,
+  ChartNoAxesCombined,
+  FileSearch,
   ShieldCheck,
-  ClipboardList,
-  TrendingUp,
+  Users,
 } from "lucide-react";
-
-import { Card, CardContent } from "@/components/ui/card";
 
 const features = [
   {
     icon: ShieldCheck,
     title: "Find Trusted Pros",
-    description:
-      "Connect with verified subcontractors you can count on — licensed, insured, and reviewed.",
+    description: "Connect with verified subcontractors you can count on.",
   },
   {
-    icon: ClipboardList,
+    icon: FileSearch,
     title: "Post & Find Work",
-    description:
-      "Post projects in minutes or find opportunities that match your trade and skills.",
+    description: "Post projects or find opportunities that match your skills.",
   },
   {
-    icon: Handshake,
+    icon: Users,
     title: "Build Relationships",
-    description:
-      "Network, communicate, and build long-term partnerships with reliable crews.",
+    description: "Network, communicate, and build long-term partnerships.",
   },
   {
-    icon: TrendingUp,
+    icon: ChartNoAxesCombined,
     title: "Grow Your Business",
-    description:
-      "Win more jobs and scale your business with CrewUp's marketplace tools.",
+    description: "Win more jobs and scale your business with CrewUp.",
   },
 ];
 
 export function Features() {
   return (
-    <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+      <div className="reveal-on-scroll grid rounded-2xl border border-border/60 bg-white shadow-md max-sm:divide-y max-sm:divide-border/70 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-border/70 p-6 lg:p-7">
         {features.map((feature) => (
-          <Card
-            key={feature.title}
-            className="reveal-on-scroll border-border/60 shadow-lg shadow-navy/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10"
-          >
-            <CardContent className="flex flex-col gap-3 p-6">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary">
-                <feature.icon className="size-5" />
-              </span>
-              <h3 className="text-base font-semibold">{feature.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+          <div key={feature.title} className="flex gap-3.5 p-6 lg:p-7">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+              <feature.icon className="size-7" />
+            </span>
+            <div>
+              <h3 className="flex min-h-12 items-center text-base font-semibold">
+                {feature.title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {feature.description}
               </p>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         ))}
       </div>
     </section>

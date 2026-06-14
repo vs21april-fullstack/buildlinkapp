@@ -1,0 +1,40 @@
+We are looking for an experienced React Developer to help build and improve CrewUp, a web application and marketplace platform for contractors and subcontractors.
+
+CrewUp connects contractors with subcontractors, helping construction professionals find work, hire crews, manage opportunities, and build reliable business relationships.
+
+Budget: $100 total
+Budget is final. Please do not apply if you are not comfortable with this amount.
+
+UI Design: dropbox.com/scl/fo/s2hfx9h4kp3yk7gwfg5h3/AJrXAAyyhyLmhXULmIhX8YA?rlkey=nx2o7gw8mw037vlwfwrhma1ny&dl=0
+
+Requirements:
+
+4+ years of professional React experience — absolutely no exceptions
+Strong experience building modern, responsive web applications
+Ability to write clean, organized, reusable code
+Experience working with APIs and dynamic application features
+Strong understanding of components, state management, props, hooks, and routing
+Ability to follow instructions and work efficiently
+Must be able to communicate clearly and provide updates
+
+Project Scope:
+
+You will be working on the CrewUp web application, helping improve the user interface, application flow, marketplace features, and overall user experience. The platform is focused on contractors, subcontractors, construction crews, and businesses looking to find or provide construction-related work.
+
+Budget: $100 total
+Budget is final. Please do not apply if you are not comfortable with this amount.
+
+Important:
+
+Do not waste your connects if you are not qualified. We are only considering developers with at least 4 years of professional React experience. This is not a beginner project, and there are no exceptions to this requirement.
+
+To apply, please include:
+
+1. Your years of professional React experience
+2. Examples of THREE React web applications you have built. Do NOT exceed the number.
+3. A brief explanation of how you would approach improving a contractor/subcontractor marketplace platform
+4. Confirmation that you understand the $100 total fixed budget is final
+5. Confirmation that you have read and agree to our ground rules.
+
+Budget: $100 total
+Budget is final. Please do not apply if you are not comfortable with this amount.

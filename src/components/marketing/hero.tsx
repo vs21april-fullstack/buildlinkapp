@@ -1,55 +1,54 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import { CirclePlus, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
-      <Image
-        src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&auto=format&fit=crop"
-        alt="Construction crew working on a building site"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/80 to-navy/40" />
+    <section className="relative isolate overflow-hidden bg-white">
+      <div className="absolute top-[-7px] inset-y-0 right-0 w-full lg:w-[58%]">
+        <Image
+          src="/images/hero-crew.jpg"
+          alt="Two contractors in hi-vis vests and hard hats reviewing a project on a tablet at a construction site"
+          fill
+          preload
+          sizes="(min-width: 1024px) 58vw, 100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/92 to-white/60 lg:via-white/18 lg:via-35% lg:to-transparent" />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-28 sm:px-6 sm:py-36 lg:px-8 lg:py-44">
-        <div className="max-w-2xl">
-          <h1 className="animate-rise text-balance text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+      <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-28 sm:px-6 sm:pt-20 sm:pb-32 lg:px-8 lg:pt-18 lg:pb-36">
+        <div className="max-w-[33rem]">
+          <h1 className="animate-rise text-balance text-5xl font-bold tracking-[-0.06em] text-foreground sm:text-6xl lg:text-[5.2rem] lg:leading-[0.96]">
             Build Better.
             <br />
-            <span className="text-primary brightness-150 saturate-150">
-              Together.
-            </span>
+            <span className="text-primary">Together.</span>
           </h1>
-          <p className="animate-rise-delay-1 mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+          <p className="animate-rise-delay-1 mt-6 max-w-[29rem] text-[1.05rem] leading-10 text-slate-600 sm:text-xl/10">
             CrewUp is the marketplace for general contractors to find trusted
             subcontractors and build stronger teams.
           </p>
-          <div className="animate-rise-delay-2 mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="animate-rise-delay-2 mt-10 flex flex-col gap-4 sm:flex-row">
             <Button
               size="lg"
-              variant="secondary"
-              className="h-12 rounded-full bg-white px-7 text-base font-semibold text-navy hover:bg-white/90"
+              className="h-12 rounded-md px-7 text-base font-semibold"
               asChild
             >
               <Link href="#find-contractors">
-                <Search className="size-4" />
+                <Search className="size-4.5" />
                 Find Subcontractors
               </Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="h-12 rounded-full border-white/40 bg-transparent px-7 text-base font-semibold text-white hover:bg-white/10 hover:text-white"
+              className="h-12 rounded-md border-primary/50 bg-white px-7 text-base font-semibold text-primary shadow-sm hover:bg-primary/5 hover:text-primary"
               asChild
             >
               <Link href="/signup">
-                <Plus className="size-4" />
+                <CirclePlus className="size-4.5" />
                 Post a Project
               </Link>
             </Button>

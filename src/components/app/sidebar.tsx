@@ -1,15 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 
 import { LogoMark } from "@/components/brand/logo";
 import { navItems } from "@/components/app/nav-items";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
+
+// Fail soft when Supabase env vars are not configured, matching proxy.ts.
+const hasSupabaseEnv = Boolean(
+  process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+);
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    onNavigate?.();
+    if (hasSupabaseEnv) {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    }
+    router.push("/login");
+    router.refresh();
+  };
 
   return (
     <div className="flex h-full flex-col bg-navy text-sidebar-foreground">
@@ -18,7 +36,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         className="flex items-center gap-2.5 px-5 py-5"
         onClick={onNavigate}
       >
-        <LogoMark className="size-8 rounded-lg ring-1 ring-white/20" />
+        <LogoMark variant="light" className="size-8 rounded-lg" />
         <span className="text-lg font-extrabold tracking-tight text-white">
           CREW<span className="text-primary brightness-150">UP</span>
         </span>
@@ -53,14 +71,14 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="border-t border-white/10 p-3">
-        <Link
-          href="/login"
-          onClick={onNavigate}
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
         >
           <LogOut className="size-4.5" />
           Log Out
-        </Link>
+        </button>
       </div>
     </div>
   );

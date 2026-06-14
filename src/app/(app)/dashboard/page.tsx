@@ -21,13 +21,13 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import {
-  currentUser,
-  dashboardStats,
-  messages,
-  recentProjects,
-  recommendedContractors,
-  savedContractors,
-} from "@/lib/mock-data";
+  getContractors,
+  getConversations,
+  getCurrentProfile,
+  getDashboardStats,
+  getProjects,
+  getSavedData,
+} from "@/lib/data";
 
 export const metadata = {
   title: "Dashboard",
@@ -51,21 +51,100 @@ function SectionLink({ href, label = "View All" }: { href: string; label?: strin
   );
 }
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const [allProjects, allConversations, savedData, allContractors, profile, stats] =
+    await Promise.all([
+      getProjects(),
+      getConversations(),
+      getSavedData(),
+      getContractors(),
+      getCurrentProfile(),
+      getDashboardStats(),
+    ]);
+
+  const recentProjects = allProjects.slice(0, 3).map((p) => ({
+    id: p.id,
+    name: p.name,
+    location: p.location,
+    trades: p.trades,
+    status: p.status === "Proposals" ? "Proposals" : "Active",
+    updated: p.updated,
+  }));
+
+  const messages = allConversations.slice(0, 4).map((c) => ({
+    id: c.id,
+    sender: c.name,
+    initials: c.initials,
+    tint: c.tint,
+    preview: c.lastMessage,
+    time: c.time,
+    unread: c.unread > 0,
+  }));
+
+  const savedContractors = savedData.savedContractors;
+
+  const recommendedContractors = allContractors.slice(0, 3).map((c) => ({
+    id: c.id,
+    name: c.name,
+    trade: c.trades.join(", "),
+    initials: c.initials,
+    tint: c.tint,
+    rating: c.rating,
+    reviews: c.reviewCount,
+  }));
+
+  const contractorHref = (id: string) =>
+    allContractors.some((c) => c.id === id)
+      ? `/contractors/${id}`
+      : "/contractors";
+
+  const firstName = profile?.fullName?.split(" ")[0] || "there";
+
+  const statCards = [
+    {
+      key: "active" as const,
+      value: stats.activeProjects,
+      label: "Active Projects",
+      href: "/projects",
+      linkLabel: "View Projects",
+    },
+    {
+      key: "proposals" as const,
+      value: stats.proposalsReceived,
+      label: "Proposals Received",
+      href: "/projects",
+      linkLabel: "Review Proposals",
+    },
+    {
+      key: "ongoing" as const,
+      value: stats.ongoingJobs,
+      label: "Ongoing Jobs",
+      href: "/projects",
+      linkLabel: "Track Progress",
+    },
+    {
+      key: "completed" as const,
+      value: stats.completedJobs,
+      label: "Completed Jobs",
+      href: "/projects",
+      linkLabel: "View History",
+    },
+  ];
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Welcome header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
-            Welcome back, {currentUser.firstName}!
+            Welcome back, {firstName}!
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Here&apos;s what&apos;s happening with your projects.
           </p>
         </div>
         <Button className="rounded-full" asChild>
-          <Link href="/projects">
+          <Link href="/projects/new">
             <Plus className="size-4" />
             Post a Project
           </Link>
@@ -74,7 +153,7 @@ export default function DashboardPage() {
 
       {/* Stats */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {dashboardStats.map((stat) => {
+        {statCards.map((stat) => {
           const style = statStyles[stat.key];
           return (
             <Card key={stat.key} className="transition-shadow hover:shadow-md">
@@ -123,7 +202,7 @@ export default function DashboardPage() {
               {recentProjects.map((project) => (
                 <Link
                   key={project.id}
-                  href="/projects"
+                  href={`/projects/${project.id}`}
                   className="flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-muted/60"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
@@ -171,7 +250,7 @@ export default function DashboardPage() {
                 {savedContractors.map((contractor) => (
                   <Link
                     key={contractor.id}
-                    href="/contractors"
+                    href={contractorHref(contractor.id)}
                     className="flex items-center gap-3 rounded-xl border p-3 transition-all hover:border-primary/40 hover:shadow-sm"
                   >
                     <Avatar className="size-10">
@@ -284,7 +363,7 @@ export default function DashboardPage() {
                     className="rounded-full"
                     asChild
                   >
-                    <Link href="/contractors">View</Link>
+                    <Link href={contractorHref(contractor.id)}>View</Link>
                   </Button>
                 </div>
               ))}

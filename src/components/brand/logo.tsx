@@ -1,29 +1,35 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
-export function LogoMark({ className }: { className?: string }) {
+type LogoVariant = "dark" | "light";
+
+export function LogoMark({
+  className,
+  variant = "dark",
+}: {
+  className?: string;
+  variant?: LogoVariant;
+}) {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-      className={cn("size-9", className)}
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center",
+        // The mark's black "C" needs a light surface on dark backgrounds.
+        variant === "light" && "rounded-lg bg-white p-1",
+        "size-9",
+        className,
+      )}
     >
-      <rect width="40" height="40" rx="10" fill="var(--navy)" />
-      <path
-        d="M12 26 L20 14 L28 26"
-        stroke="var(--brand-orange)"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <Image
+        src="/brand/crewup-mark.png"
+        alt=""
+        aria-hidden="true"
+        width={48}
+        height={48}
+        className="size-full object-contain"
       />
-      <path
-        d="M14.5 30 L20 22 L25.5 30"
-        stroke="oklch(0.62 0.21 262.7)"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    </span>
   );
 }
 
@@ -32,19 +38,19 @@ export function Logo({
   variant = "dark",
 }: {
   className?: string;
-  variant?: "dark" | "light";
+  variant?: LogoVariant;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark />
-      <span
-        className={cn(
-          "text-xl font-extrabold tracking-tight",
-          variant === "dark" ? "text-foreground" : "text-white",
-        )}
-      >
-        CREW<span className="text-primary">UP</span>
-      </span>
-    </span>
+    <Image
+      src={
+        variant === "dark"
+          ? "/brand/crewup-horizontal-dark.png"
+          : "/brand/crewup-horizontal-light.png"
+      }
+      alt="CrewUp — a Robb Building Materials co."
+      width={1280}
+      height={240}
+      className={cn("h-9 w-auto", className)}
+    />
   );
 }

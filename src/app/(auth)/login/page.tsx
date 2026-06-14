@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,12 +8,14 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { FacebookAuthIcon } from "@/components/auth/facebook-icon";
 import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { createClient } from "@/lib/supabase/client";
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -26,6 +28,16 @@ type LoginValues = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "confirmation") {
+      setAuthError(
+        "That link is invalid or has expired. Log in for a new confirmation email, or use Forgot Password to request a new reset link.",
+      );
+    }
+  }, []);
 
   const {
     register,
@@ -41,10 +53,23 @@ export default function LoginPage() {
   const remember = watch("remember");
 
   const onSubmit = async (values: LoginValues) => {
-    // Frontend-only for this milestone — auth wiring lands with the backend.
-    void values;
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    router.push("/dashboard");
+    setAuthError(null);
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+      email: values.email,
+      password: values.password,
+    });
+    if (error) {
+      setAuthError(
+        error.message === "Invalid login credentials"
+          ? "Incorrect email or password. Please try again."
+          : error.message,
+      );
+      return;
+    }
+    const next = new URLSearchParams(window.location.search).get("next");
+    router.push(next?.startsWith("/") ? next : "/dashboard");
+    router.refresh();
   };
 
   return (
@@ -54,10 +79,16 @@ export default function LoginPage() {
         Log in to your CrewUp account to manage your projects and crews.
       </p>
 
-      <Button variant="outline" className="mt-8 w-full" type="button">
-        <GoogleIcon className="size-4" />
-        Continue with Google
-      </Button>
+      <div className="mt-8 space-y-2.5">
+        <Button variant="outline" className="w-full" type="button">
+          <GoogleIcon className="size-4" />
+          Continue with Google
+        </Button>
+        <Button variant="outline" className="w-full" type="button">
+          <FacebookAuthIcon className="size-4" />
+          Continue with Facebook
+        </Button>
+      </div>
 
       <div className="my-6 flex items-center gap-3">
         <Separator className="flex-1" />
@@ -68,6 +99,14 @@ export default function LoginPage() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        {authError && (
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
+          >
+            {authError}
+          </p>
+        )}
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
           <Input
@@ -87,7 +126,7 @@ export default function LoginPage() {
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
             <Link
-              href="#"
+              href="/forgot-password"
               className="text-sm font-medium text-primary hover:underline"
             >
               Forgot password?

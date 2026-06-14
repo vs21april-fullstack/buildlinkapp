@@ -1,54 +1,60 @@
-﻿import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import Link from "next/link";
+import { Search, Users } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 export function CallToAction() {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-deep py-20 text-center text-white sm:py-28">
-      {/* Subtle blueprint grid backdrop */}
+    <section className="relative isolate overflow-hidden bg-primary py-8 text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.18),transparent_35%),linear-gradient(135deg,rgba(22,74,230,0.85),rgba(18,47,128,0.95))]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-15"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+          backgroundImage: "url('/images/cta-bg.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
         }}
       />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-0 -z-10 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl"
-      />
 
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-        <h2 className="reveal-on-scroll text-balance text-3xl font-extrabold tracking-tight sm:text-5xl">
-          Ready To Build Together?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-white/70">
-          Join thousands of contractors and subcontractors growing their
-          business with CrewUp.
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-8">
+        <div className="max-w-xl">
+          <h2 className="reveal-on-scroll text-balance text-3xl font-black tracking-tight sm:text-4xl">
+            Ready To Build
+            <br />
+            Better Together?
+          </h2>
+          <p className="mt-4 max-w-md text-white/84">
+            Join contractors and subcontractors using CrewUp to grow their
+            businesses and complete more projects.
+          </p>
+        </div>
+
+        <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
           <Button
             size="lg"
             variant="secondary"
-            className="h-12 rounded-full bg-white px-8 text-base font-semibold text-navy hover:bg-white/90"
+            className="h-11 rounded-xl bg-white px-7 text-base font-semibold text-primary hover:bg-white/90"
             asChild
           >
             <Link href="#find-work">
-              <Search className="size-4" />
+              <Search className="size-4.5" />
               Find Work
             </Link>
           </Button>
           <Button
             size="lg"
-            className="h-12 rounded-full px-8 text-base font-semibold"
+            variant="outline"
+            className="h-11 rounded-xl border-white/70 bg-transparent px-7 text-base font-semibold text-white hover:bg-white/10 hover:text-white"
             asChild
           >
-            <Link href="/signup">
-              <Plus className="size-4" />
-              Post a Project
+            <Link href="#find-contractors">
+              <Users className="size-4.5" />
+              Find Contractors
             </Link>
           </Button>
         </div>

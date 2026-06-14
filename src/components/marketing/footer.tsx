@@ -39,19 +39,39 @@ function LinkedinIcon(props: SocialIconProps) {
 const columns = [
   {
     heading: "For Contractors",
-    links: ["Find Subcontractors", "Post a Project", "Pricing", "Success Stories"],
+    links: [
+      { label: "Find Subcontractors", href: "/contractors" },
+      { label: "Post a Project", href: "/projects/new" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Success Stories", href: "/#how-it-works" },
+    ],
   },
   {
     heading: "For Subcontractors",
-    links: ["Find Work", "Create a Profile", "Get Verified", "Mobile App"],
+    links: [
+      { label: "Find Work", href: "/#find-work" },
+      { label: "Create a Profile", href: "/signup" },
+      { label: "Get Verified", href: "/signup" },
+      { label: "Browse Jobs", href: "/#find-work" },
+    ],
   },
   {
     heading: "Company",
-    links: ["About Us", "Careers", "Press", "Contact"],
+    links: [
+      { label: "About Us", href: "https://robbm.com" },
+      { label: "Careers", href: "https://robbm.com" },
+      { label: "Press", href: "https://robbm.com" },
+      { label: "Contact", href: "mailto:info@robbm.com" },
+    ],
   },
   {
     heading: "Resources",
-    links: ["Help Center", "Blog", "Trade Guides", "Terms & Privacy"],
+    links: [
+      { label: "Help Center", href: "/#how-it-works" },
+      { label: "How It Works", href: "/#how-it-works" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Log In", href: "/login" },
+    ],
   },
 ];
 
@@ -89,17 +109,20 @@ export function Footer() {
 
           {columns.map((column) => (
             <div key={column.heading}>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-white/90">
+              <h3 className="text-sm font-semibold text-white">
                 {column.heading}
               </h3>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-5 space-y-3">
                 {column.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <Link
-                      href="#"
-                      className="text-sm text-white/60 transition-colors hover:text-white"
+                      href={link.href}
+                      className="text-sm text-white/60 transition-colors hover:text-blue-400"
+                      {...(link.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                     >
-                      {link}
+                      {link.label}
                     </Link>
                   </li>
                 ))}
@@ -110,11 +133,31 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-sm text-white/50">
-            © {new Date().getFullYear()} CrewUp. All rights reserved.
+            &copy; {new Date().getFullYear()} CrewUp.{" "}
+            <a
+              href="https://robbm.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 transition-colors hover:text-white"
+            >
+              A Robb Building Materials Co.
+            </a>{" "}
+            All rights reserved.
           </p>
-          <p className="text-sm text-white/50">
-            Built for the construction industry.
-          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/#"
+              className="text-sm text-white/50 transition-colors hover:text-blue-400"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/#"
+              className="text-sm text-white/50 transition-colors hover:text-blue-400"
+            >
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
