@@ -1,9 +1,13 @@
-import { Handshake, HardHat, Star, StarHalf, Users } from "lucide-react";
+import {  Star, StarHalf, Users } from "lucide-react";
+import { FaHandshake } from "react-icons/fa";
+import { FaUsers } from "react-icons/fa6";
+import { FaHelmetSafety } from "react-icons/fa6";
+
 
 const stats = [
-  { icon: Users, value: "5,000+", label: "Active Members" },
-  { icon: Handshake, value: "10,000+", label: "Connections Made" },
-  { icon: HardHat, value: "50+", label: "Construction Trades" },
+  { icon: FaUsers, value: "5,000+", label: "Active Members" },
+  { icon: FaHandshake, value: "10,000+", label: "Connections Made" },
+  { icon: FaHelmetSafety, value: "50+", label: "Construction Trades" },
 ];
 
 function Stars() {

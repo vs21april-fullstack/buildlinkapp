@@ -45,7 +45,7 @@ export function Opportunity() {
   key={perk}
   className="reveal-on-scroll flex items-center gap-3"
 >
-  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary brightness-150 saturate-150">
+  <span className="flex size-5 shrink-0 items-center justify-center rounded-full  brightness-150 saturate-150 bg-blue-900">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className="size-3 text-white"
