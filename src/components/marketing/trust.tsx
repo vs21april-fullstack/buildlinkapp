@@ -29,7 +29,7 @@ export function Trust() {
     <section className="bg-white py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-sm font-bold uppercase tracking-wider text-primary">
-          Trusted by Construction Professionals
+          Trusted by Industry Professionals
         </p>
 
         <div className="mt-8 grid gap-y-10 max-sm:grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-slate-200/80 lg:grid-cols-4">

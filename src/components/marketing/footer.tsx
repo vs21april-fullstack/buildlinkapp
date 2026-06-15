@@ -37,6 +37,15 @@ function LinkedinIcon(props: SocialIconProps) {
 }
 
 const columns = [
+     {
+    heading: "Company",
+    links: [
+      { label: "About Us", href: "https://robbm.com" },
+      { label: "Careers", href: "https://robbm.com" },
+      { label: "Press", href: "https://robbm.com" },
+      { label: "Contact", href: "mailto:info@robbm.com" },
+    ],
+  },
   {
     heading: "For Contractors",
     links: [
@@ -53,15 +62,6 @@ const columns = [
       { label: "Create a Profile", href: "/signup" },
       { label: "Get Verified", href: "/signup" },
       { label: "Browse Jobs", href: "/#find-work" },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { label: "About Us", href: "https://robbm.com" },
-      { label: "Careers", href: "https://robbm.com" },
-      { label: "Press", href: "https://robbm.com" },
-      { label: "Contact", href: "mailto:info@robbm.com" },
     ],
   },
   {

@@ -9,6 +9,7 @@ import { Pricing } from "@/components/marketing/pricing";
 import { Trust } from "@/components/marketing/trust";
 import { CallToAction } from "@/components/marketing/cta";
 import { Footer } from "@/components/marketing/footer";
+import { Testimonials } from "@/components/marketing/testimonials";
 
 export default function HomePage() {
   return (
@@ -23,6 +24,7 @@ export default function HomePage() {
         <Trades />
         <Pricing />
         <Trust />
+        <Testimonials />
         <CallToAction />
       </main>
       <Footer />
