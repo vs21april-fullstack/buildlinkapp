@@ -219,7 +219,7 @@ export default function SignupPage() {
             <Input
               id="password"
               type={showPassword ? "text" : "password"}
-              placeholder="8+ characters, with a number"
+              placeholder="8+ chars, letter, number & special character (@, #, $, %)"
               autoComplete="new-password"
               aria-invalid={!!errors.password}
               className="pr-10"
