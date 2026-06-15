@@ -24,7 +24,7 @@ const signupSchema = z.object({
   email: z.email("Enter a valid email address"),
   password: z
     .string()
-    .min(8, "Password must be at least 8 characters")
+    .min(8, "Use 8+ characters with a letter, number, and special character (@, #, $, %)")
     .regex(/[0-9]/, "Password must include at least one number"),
 });
 

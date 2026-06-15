@@ -1,8 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CircleCheck } from "lucide-react";
-
 import { Logo } from "@/components/brand/logo";
+import { useEffect, useState } from "react";
 
 const highlights = [
   "5,000+ verified contractors and subcontractors",
@@ -10,11 +12,60 @@ const highlights = [
   "Direct messaging with crews you can trust",
 ];
 
+const testimonials = [
+  {
+    quote: "CrewUp keeps our pipeline full. We found three reliable crews in our first week and haven't slowed down since.",
+    name: "Mike Reynolds",
+    title: "General Contractor, Reynolds Construction",
+    photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&auto=format&fit=crop",
+  },
+  {
+    quote: "We posted a project at 9am and had five qualified subs reach out by noon. Nothing else comes close.",
+    name: "Sarah Mitchell",
+    title: "Project Manager, Mitchell Builds",
+    photo: "https://i.pravatar.cc/150?img=47",
+  },
+  {
+    quote: "As a subcontractor, CrewUp gave me visibility I never had before. My schedule has been full for months.",
+    name: "Derek Johnson",
+    title: "Plumbing Contractor, Johnson Plumbing Co.",
+    photo: "https://i.pravatar.cc/150?img=23",
+  },
+  {
+    quote: "The verification system means I only deal with serious, credentialed subs. It's saved us so much time vetting.",
+    name: "Tom Baker",
+    title: "Owner, Baker & Sons General",
+    photo: "https://i.pravatar.cc/150?img=45",
+  },
+  {
+    quote: "CrewUp helped us find three electricians within 24 hours. Incredible platform for any GC.",
+    name: "John Smith",
+    title: "Site Supervisor, Al Arab Construction",
+    photo: "https://i.pravatar.cc/150?img=1",
+  },
+];
+
 export default function AuthLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [current, setCurrent] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setCurrent((c) => (c + 1) % testimonials.length);
+        setVisible(true);
+      }, 1000);
+    }, 7000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const t = testimonials[current];
+
   return (
     <div className="grid min-h-screen flex-1 lg:grid-cols-2">
       {/* Brand panel */}
@@ -35,11 +86,9 @@ export default function AuthLayout({
           aria-hidden="true"
           className="absolute -right-32 -top-32 size-96 rounded-full bg-primary/25 blur-3xl"
         />
-
         <Link href="/" className="relative w-fit">
           <Logo variant="light" />
         </Link>
-
         <div className="relative max-w-md">
           <h1 className="text-balance text-4xl font-extrabold leading-tight tracking-tight">
             Build Better.
@@ -61,32 +110,58 @@ export default function AuthLayout({
             ))}
           </ul>
 
-          <figure className="mt-10 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
+          {/* Fading testimonial */}
+          <figure
+            className="mt-10 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
+            style={{
+              opacity: visible ? 1 : 0,
+              transition: "opacity 0.5s ease-in-out",
+              minHeight: "160px",
+            }}
+          >
             <blockquote className="text-sm leading-relaxed text-white/90">
-              &ldquo;CrewUp keeps our pipeline full. We found three reliable
-              crews in our first week and haven&apos;t slowed down since.&rdquo;
+              &ldquo;{t.quote}&rdquo;
             </blockquote>
             <figcaption className="mt-4 flex items-center gap-3">
-              <Image
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&auto=format&fit=crop"
-                alt="Mike Reynolds"
-                width={36}
-                height={36}
+              <img
+                src={t.photo}
+                alt={t.name}
                 className="size-9 rounded-full object-cover"
               />
               <div>
-                <p className="text-sm font-semibold">Mike Reynolds</p>
-                <p className="text-xs text-white/60">
-                  General Contractor, Reynolds Construction
-                </p>
+                <p className="text-sm font-semibold">{t.name}</p>
+                <p className="text-xs text-white/60">{t.title}</p>
               </div>
             </figcaption>
           </figure>
+
+          {/* Dot indicators */}
+          <div className="mt-4 flex justify-center gap-1.5">
+            {testimonials.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => { setVisible(false); setTimeout(() => { setCurrent(i); setVisible(true); }, 500); }}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === current ? "w-6 bg-primary brightness-150" : "w-1.5 bg-white/30"
+                }`}
+                aria-label={`Testimonial ${i + 1}`}
+              />
+            ))}
+          </div>
         </div>
 
         <p className="relative text-sm text-white/50">
-          © {new Date().getFullYear()} CrewUp. All rights reserved.
-        </p>
+            &copy; {new Date().getFullYear()} CrewUp.{" "}
+            <a
+              href="https://robbm.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 transition-colors hover:text-white"
+            >
+              A Robb Building Materials Co.
+            </a>{" "}
+            All rights reserved.
+          </p>
       </div>
 
       {/* Form panel */}

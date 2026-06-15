@@ -3,6 +3,16 @@
 
 ## 2026-06-15
 
+### Feature: Authentication Documentation & UX Improvements
+Time Spent: ~1 hour
+
+- Added OAuth flow documentation for Google and Facebook authentication setup
+- Updated login and signup screens based on requested changes
+- Added 5 rotating testimonials that automatically change while the user is on the page
+- Updated copyright text as requested
+- Improved password validation messaging for a clearer user experience
+- Verified changes across authentication related screens
+
 ### Feature: Chatbot Auto Popup & Testimonials Carousel Enhancement
 Time Spent: ~30 mins
 

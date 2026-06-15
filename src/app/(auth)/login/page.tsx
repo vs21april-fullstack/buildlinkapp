@@ -19,7 +19,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
+  password: z.string().min(8, "Use 8+ characters with a letter, number, and special character (@, #, $, %)"),
   remember: z.boolean(),
 });
 
