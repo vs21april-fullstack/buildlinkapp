@@ -10,6 +10,7 @@ import { Trust } from "@/components/marketing/trust";
 import { CallToAction } from "@/components/marketing/cta";
 import { Footer } from "@/components/marketing/footer";
 import { Testimonials } from "@/components/marketing/testimonials";
+import { Chatbot } from "@/components/marketing/chatbot";
 
 export default function HomePage() {
   return (
@@ -28,6 +29,8 @@ export default function HomePage() {
         <CallToAction />
       </main>
       <Footer />
+            <Chatbot/> 
+
     </>
   );
 }
