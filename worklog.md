@@ -3,6 +3,13 @@
 
 ## 2026-06-15
 
+### Feature: Chatbot Auto Popup & Testimonials Carousel Enhancement
+Time Spent: ~30 mins
+
+- Implemented chatbot auto popup on homepage after 5 seconds delay
+- Ensured popup behavior triggers only once per session (if applicable based on implementation)
+- Updated testimonials section to a seamless infinite (360°) auto-looping carousel
+- Improved user experience with continuous smooth scrolling for testimonials
 
 ### Feature: Mobile Responsiveness Fix & Chatbot UI Designing
 Time Spent: ~1.5 hours

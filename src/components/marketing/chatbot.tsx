@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send, Bot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -15,12 +15,35 @@ export function Chatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState(SAMPLE_MESSAGES);
+  const userClosedRef = useRef(false); 
+
+  // Auto-open after 5s 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!userClosedRef.current) {
+        setOpen(true);
+      }
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  function handleClose() {
+    userClosedRef.current = true; 
+    setOpen(false);
+  }
+
+  function handleToggle() {
+    if (open) {
+      handleClose();
+    } else {
+      setOpen(true);
+    }
+  }
 
   function handleSend() {
     if (!input.trim()) return;
     setMessages((prev) => [...prev, { role: "user", text: input.trim() }]);
     setInput("");
-    // placeholder bot reply
     setTimeout(() => {
       setMessages((prev) => [
         ...prev,
@@ -36,7 +59,7 @@ export function Chatbot() {
     <>
       {/* Floating bubble */}
       <button
-        onClick={() => setOpen((o) => !o)}
+        onClick={handleToggle}
         aria-label={open ? "Close chat" : "Open chat"}
         className="fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg ring-4 ring-primary/20 transition-transform duration-200 hover:scale-105 active:scale-95"
       >
@@ -55,6 +78,13 @@ export function Chatbot() {
               <p className="text-sm font-semibold text-white">CrewUp Assistant</p>
               <p className="text-xs text-white/70">Ask me anything</p>
             </div>
+            <button
+              onClick={handleClose}
+              className="ml-auto flex size-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+              aria-label="Close chat"
+            >
+              <X className="size-4" />
+            </button>
           </div>
 
           {/* Messages */}
@@ -81,13 +111,9 @@ export function Chatbot() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
               placeholder="Type a message…"
-              className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/30"
+              className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-base outline-none focus:border-primary focus:ring-1 focus:ring-primary/30"
             />
-            <Button
-              size="icon"
-              onClick={handleSend}
-              className="size-9 shrink-0 rounded-lg"
-            >
+            <Button size="icon" onClick={handleSend} className="size-9 shrink-0 rounded-lg">
               <Send className="size-4" />
             </Button>
           </div>
