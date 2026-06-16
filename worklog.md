@@ -1,6 +1,17 @@
 # Work Log
 
 
+## 2026-06-16
+
+### Feature: Resources Navigation Update
+Time Spent: ~30 mins
+
+- Added requested tabs under the Resources section in the header navigation
+- Updated navigation structure and dropdown organization
+- Verified header layout and responsiveness after adding new menu items
+
+
+
 ## 2026-06-15
 
 ### Feature: Authentication Documentation & UX Improvements
