@@ -3,6 +3,17 @@
 
 ## 2026-06-16
 
+
+### Feature: Pricing UI Redesign + OAuth Full Integration + Global Footer
+Time Spent: ~5 hours
+
+- Redesigned pricing section with tab-based UI (Contractor / Sub Contractor views)
+- Implemented separate pricing experience for both user types
+- Integrated full Google OAuth authentication flow (login + signup)
+- Completed authentication wiring and functional Supabase integration
+- Added and configured global footer across all dashboard pages
+- Ensured layout consistency across authentication and dashboard screens
+
 ### Feature: Resources Navigation Update
 Time Spent: ~30 mins
 

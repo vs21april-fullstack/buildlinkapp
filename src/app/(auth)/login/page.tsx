@@ -29,7 +29,15 @@ export default function LoginPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
-
+const handleOAuth = async (provider: "google" | "facebook") => {
+  const supabase = createClient();
+  await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: `http://localhost:3000/auth/confirm?next=/dashboard`,
+    },
+  });
+};
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("error") === "confirmation") {
@@ -80,10 +88,10 @@ export default function LoginPage() {
       </p>
 
       <div className="mt-8 space-y-2.5">
-        <Button variant="outline" className="w-full" type="button">
-          <GoogleIcon className="size-4" />
-          Continue with Google
-        </Button>
+      <Button variant="outline" className="w-full" type="button" onClick={() => handleOAuth("google")}>
+  <GoogleIcon className="size-4" />
+  Continue with Google
+</Button>
         <Button variant="outline" className="w-full" type="button">
           <FacebookAuthIcon className="size-4" />
           Continue with Facebook

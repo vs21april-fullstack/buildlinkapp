@@ -51,6 +51,16 @@ export default function SignupPage() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
 
+  const handleOAuth = async (provider: "google" | "facebook") => {
+  const supabase = createClient();
+  await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: `${window.location.origin}/auth/confirm?next=/dashboard`,
+    },
+  });
+};
+
   const {
     register,
     handleSubmit,
@@ -272,10 +282,10 @@ export default function SignupPage() {
       </div>
 
       <div className="space-y-2.5">
-        <Button variant="outline" className="w-full" type="button">
-          <GoogleIcon className="size-4" />
-          Sign up with Google
-        </Button>
+       <Button variant="outline" className="w-full" type="button" onClick={() => handleOAuth("google")}>
+  <GoogleIcon className="size-4" />
+  Continue with Google
+</Button>
         <Button variant="outline" className="w-full" type="button">
           <FacebookAuthIcon className="size-4" />
           Sign up with Facebook
