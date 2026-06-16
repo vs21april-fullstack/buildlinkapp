@@ -34,7 +34,7 @@ const handleOAuth = async (provider: "google" | "facebook") => {
   await supabase.auth.signInWithOAuth({
     provider,
     options: {
-      redirectTo: `http://localhost:3000/auth/confirm?next=/dashboard`,
+      redirectTo: `${window.location.origin}/auth/confirm?next=/dashboard`,
     },
   });
 };
