@@ -2,6 +2,12 @@
 
 
 ## 2026-06-16
+### Feature: Signup Category Auto-Select & Navigation Fix
+Time Spent: ~30 mins
+
+- Fixed signup flow to auto-select category (General Contractor / Sub Contractor) based on user selection
+- Added navigation from Success Stories section to Testimonials section
+- Ensured smooth scroll/navigation behavior between sections
 
 
 ### Feature: Pricing UI Redesign + OAuth Full Integration + Global Footer
