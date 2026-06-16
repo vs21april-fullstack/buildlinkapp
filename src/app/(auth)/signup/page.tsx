@@ -16,6 +16,8 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
+
 
 const signupSchema = z.object({
   accountType: z.enum(["contractor", "subcontractor"]),
@@ -50,7 +52,9 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
-
+const searchParams = useSearchParams();
+const defaultType =
+  searchParams.get("type") === "subcontractor" ? "subcontractor" : "contractor";
   const handleOAuth = async (provider: "google" | "facebook") => {
   const supabase = createClient();
   await supabase.auth.signInWithOAuth({
@@ -70,7 +74,7 @@ export default function SignupPage() {
   } = useForm<SignupValues>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
-      accountType: "contractor",
+      accountType: defaultType,  
       fullName: "",
       company: "",
       email: "",

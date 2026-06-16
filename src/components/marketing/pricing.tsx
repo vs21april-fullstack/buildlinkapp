@@ -411,7 +411,11 @@ export function Pricing() {
                   variant={plan.ctaVariant}
                   asChild
                 >
-                  <Link href="/signup">{plan.cta}</Link>
+                  <Link
+                    href={`/signup?type=${activeTab === "gc" ? "contractor" : "subcontractor"}`}
+                  >
+                    {plan.cta}
+                  </Link>
                 </Button>
               </div>
             </div>

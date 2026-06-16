@@ -52,7 +52,6 @@ const columns = [
       { label: "Find Subcontractors", href: "/contractors" },
       { label: "Post a Project", href: "/projects/new" },
       { label: "Pricing", href: "/#pricing" },
-      { label: "Success Stories", href: "/#how-it-works" },
     ],
   },
   {
@@ -62,6 +61,8 @@ const columns = [
       { label: "Create a Profile", href: "/signup" },
       { label: "Get Verified", href: "/signup" },
       { label: "Browse Jobs", href: "/#find-work" },
+{ label: "Success Stories", href: "/#testimonials" },
+
     ],
   },
   {

@@ -48,6 +48,7 @@ const STEP = CARD_WIDTH + CARD_GAP;
 
 function StarRating() {
   return (
+  
     <div className="flex gap-0.5 mb-3">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg key={i} className="size-4 fill-amber-400" viewBox="0 0 20 20">
@@ -60,6 +61,7 @@ function StarRating() {
 
 function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
   return (
+
     <div
       className="flex flex-col justify-between rounded-2xl border border-border/60 bg-white p-6 shadow-sm shrink-0"
       style={{ width: CARD_WIDTH }}
@@ -90,7 +92,9 @@ export function Testimonials() {
   const loopWidth = testimonials.length * STEP;
 
   return (
-    <section className="bg-slate-50 py-16 overflow-hidden">
+    <section
+      id="testimonials"
+     className="bg-slate-50 py-16 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-xs font-bold uppercase tracking-[0.22em] text-primary">
           Testimonials
