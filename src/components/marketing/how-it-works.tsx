@@ -50,7 +50,7 @@ export function HowItWorks() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12 lg:px-8">
         <Image
-          src="/images/dashboard-preview.jpg"
+          src="/images/dashboard-preview.png"
           alt="The BuildLink dashboard showing active projects, messages, saved contractors, and recent project activity"
           width={1536}
           height={1024}
