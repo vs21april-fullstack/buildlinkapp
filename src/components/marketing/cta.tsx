@@ -8,7 +8,11 @@ export function CallToAction() {
     <section className="relative isolate overflow-hidden bg-primary py-8 text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.18),transparent_35%),linear-gradient(135deg,rgba(22,74,230,0.85),rgba(18,47,128,0.95))]"
+        className="absolute inset-0"
+        style={{
+          background: "radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 35%), linear-gradient(135deg, var(--primary) 0%, var(--navy-deep) 100%)",
+          opacity: 0.95,
+        }}
       />
       <div
         aria-hidden="true"
