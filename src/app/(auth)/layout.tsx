@@ -14,7 +14,7 @@ const highlights = [
 
 const testimonials = [
   {
-    quote: "CrewUp keeps our pipeline full. We found three reliable crews in our first week and haven't slowed down since.",
+    quote: "BuildLink keeps our pipeline full. We found three reliable crews in our first week and haven't slowed down since.",
     name: "Mike Reynolds",
     title: "General Contractor, Reynolds Construction",
     photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&auto=format&fit=crop",
@@ -26,7 +26,7 @@ const testimonials = [
     photo: "https://i.pravatar.cc/150?img=47",
   },
   {
-    quote: "As a subcontractor, CrewUp gave me visibility I never had before. My schedule has been full for months.",
+    quote: "As a subcontractor, BuildLink gave me visibility I never had before. My schedule has been full for months.",
     name: "Derek Johnson",
     title: "Plumbing Contractor, Johnson Plumbing Co.",
     photo: "https://i.pravatar.cc/150?img=23",
@@ -38,7 +38,7 @@ const testimonials = [
     photo: "https://i.pravatar.cc/150?img=45",
   },
   {
-    quote: "CrewUp helped us find three electricians within 24 hours. Incredible platform for any GC.",
+    quote: "BuildLink helped us find three electricians within 24 hours. Incredible platform for any GC.",
     name: "John Smith",
     title: "Site Supervisor, Al Arab Construction",
     photo: "https://i.pravatar.cc/150?img=1",
@@ -151,7 +151,7 @@ export default function AuthLayout({
         </div>
 
         <p className="relative text-sm text-white/50">
-            &copy; {new Date().getFullYear()} CrewUp.{" "}
+            &copy; {new Date().getFullYear()} BuildLink.{" "}
             <a
               href="https://robbm.com"
               target="_blank"

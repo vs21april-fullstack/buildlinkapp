@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const SAMPLE_MESSAGES = [
   {
     role: "assistant",
-    text: "👋 Hi! I'm the CrewUp assistant. Looking for subcontractors or want to post a project?",
+    text: "👋 Hi! I'm the BuildLink assistant. Looking for subcontractors or want to post a project?",
   },
 ];
 
@@ -75,7 +75,7 @@ export function Chatbot() {
               <Bot className="size-5 text-white" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-white">CrewUp Assistant</p>
+              <p className="text-sm font-semibold text-white">BuildLink Assistant</p>
               <p className="text-xs text-white/70">Ask me anything</p>
             </div>
             <button

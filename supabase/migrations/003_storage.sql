@@ -1,4 +1,4 @@
--- Storage buckets for CrewUp
+-- Storage buckets for BuildLink
 -- project-files: files attached to projects (PDFs, images, docs)
 -- avatars: user profile photos
 

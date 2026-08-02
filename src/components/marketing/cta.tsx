@@ -29,7 +29,7 @@ export function CallToAction() {
             Better Together?
           </h2>
           <p className="mt-4 max-w-md text-white/84">
-            Join contractors and subcontractors using CrewUp to grow their
+            Join contractors and subcontractors using BuildLink to grow their
             businesses and complete more projects.
           </p>
         </div>

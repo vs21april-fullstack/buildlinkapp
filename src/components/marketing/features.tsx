@@ -24,7 +24,7 @@ const features = [
   {
     icon: ChartNoAxesCombined,
     title: "Grow Your Business",
-    description: "Win more jobs and scale your business with CrewUp.",
+    description: "Win more jobs and scale your business with BuildLink.",
   },
 ];
 

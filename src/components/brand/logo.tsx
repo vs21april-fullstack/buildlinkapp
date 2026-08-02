@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import { Hammer } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type LogoVariant = "dark" | "light";
@@ -14,21 +13,12 @@ export function LogoMark({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center",
-        // The mark's black "C" needs a light surface on dark backgrounds.
-        variant === "light" && "rounded-lg bg-white p-1",
-        "size-9",
+        "flex items-center justify-center rounded-xl size-9 shrink-0 shadow-sm transition-transform duration-200 hover:scale-105",
+        variant === "light" ? "bg-white text-emerald-900" : "bg-emerald-600 text-white",
         className,
       )}
     >
-      <Image
-        src="/brand/crewup-mark.png"
-        alt=""
-        aria-hidden="true"
-        width={48}
-        height={48}
-        className="size-full object-contain"
-      />
+      <Hammer className="size-5" />
     </span>
   );
 }
@@ -41,16 +31,16 @@ export function Logo({
   variant?: LogoVariant;
 }) {
   return (
-    <Image
-      src={
-        variant === "dark"
-          ? "/brand/crewup-horizontal-dark.png"
-          : "/brand/crewup-horizontal-light.png"
-      }
-      alt="CrewUp — a Robb Building Materials co."
-      width={1280}
-      height={240}
-      className={cn("h-9 w-auto", className)}
-    />
+    <div className={cn("flex items-center gap-2.5 select-none font-bold", className)}>
+      <LogoMark variant={variant} />
+      <span
+        className={cn(
+          "text-xl font-black tracking-tight",
+          variant === "light" ? "text-white" : "text-slate-900"
+        )}
+      >
+        Build<span className="text-amber-500 font-extrabold">Link</span>
+      </span>
+    </div>
   );
 }

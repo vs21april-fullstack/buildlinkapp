@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
     <div>
       <h1 className="text-2xl font-bold tracking-tight">Set a new password</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
-        Choose a strong password for your CrewUp account.
+        Choose a strong password for your BuildLink account.
       </p>
 
       <form

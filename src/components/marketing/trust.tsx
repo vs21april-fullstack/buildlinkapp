@@ -7,7 +7,7 @@ import { FaHelmetSafety } from "react-icons/fa6";
 const stats = [
   { icon: FaUsers, value: "5,000+", label: "Active Members" },
   { icon: FaHandshake, value: "10,000+", label: "Connections Made" },
-  { icon: FaHelmetSafety, value: "50+", label: "Construction Trades" },
+  { icon: FaHelmetSafety, value: "50+", label: "Contracting Trades" },
 ];
 
 function Stars() {

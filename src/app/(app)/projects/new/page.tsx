@@ -801,7 +801,7 @@ export default function NewProjectPage() {
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Your project details are only shared with verified
-                  contractors on CrewUp.
+                  contractors on BuildLink.
                 </p>
               </div>
             </CardContent>

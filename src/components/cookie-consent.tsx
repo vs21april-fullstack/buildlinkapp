@@ -6,7 +6,7 @@ import { Cookie } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-const STORAGE_KEY = "crewup-cookie-consent";
+const STORAGE_KEY = "buildlink-cookie-consent";
 
 let listeners: Array<() => void> = [];
 

@@ -51,7 +51,7 @@ export function HowItWorks() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12 lg:px-8">
         <Image
           src="/images/dashboard-preview.jpg"
-          alt="The CrewUp dashboard showing active projects, messages, saved contractors, and recent project activity"
+          alt="The BuildLink dashboard showing active projects, messages, saved contractors, and recent project activity"
           width={1536}
           height={1024}
           className="w-full rounded-2xl border border-border/60 shadow-2xl shadow-navy/15"
@@ -62,11 +62,11 @@ export function HowItWorks() {
             How It Works
           </p>
           <h2 className="reveal-on-scroll mt-2 text-balance text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-            How CrewUp Works
+            How BuildLink Works
           </h2>
           <p className="mt-3 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
             Whether you&apos;re hiring subcontractors or looking for your next
-            project, CrewUp makes connecting simple.
+            project, BuildLink makes connecting simple.
           </p>
 
           <ol className="mt-9 space-y-6">

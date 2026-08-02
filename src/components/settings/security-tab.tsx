@@ -34,7 +34,7 @@ const activeSessions = [
     current: true,
   },
   {
-    device: "iPhone 14 Pro · CrewUp App",
+    device: "iPhone 14 Pro · BuildLink App",
     location: "Dallas, TX · 10.0.0.8",
     lastActive: "2 hours ago",
     current: false,

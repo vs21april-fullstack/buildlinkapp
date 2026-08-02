@@ -4,21 +4,21 @@ import { useRef, useState } from "react";
 
 const testimonials = [
   {
-    quote: "CrewUp helped us find three electricians within 24 hours. Incredible platform for any GC.",
+    quote: "BuildLink helped us find three electricians within 24 hours. Incredible platform for any GC.",
     name: "John Smith",
     company: "Al Arab Construction",
     trade: "Electrical",
     photo: "https://i.pravatar.cc/150?img=1",
   },
   {
-    quote: "We've built our entire subcontractor network through CrewUp. It's saved us weeks of sourcing.",
+    quote: "We've built our entire subcontractor network through BuildLink. It's saved us weeks of sourcing.",
     name: "Maria Lopez",
     company: "Lopez Builds LLC",
     trade: "Framing",
     photo: "https://i.pravatar.cc/150?img=12",
   },
   {
-    quote: "As a plumbing sub, CrewUp connected me with GCs I never would have found on my own.",
+    quote: "As a plumbing sub, BuildLink connected me with GCs I never would have found on my own.",
     name: "Derek Johnson",
     company: "Johnson Plumbing Co.",
     trade: "Plumbing",
@@ -32,7 +32,7 @@ const testimonials = [
     photo: "https://i.pravatar.cc/150?img=34",
   },
   {
-    quote: "CrewUp's platform is intuitive and fast. We filled five positions in one week.",
+    quote: "BuildLink's platform is intuitive and fast. We filled five positions in one week.",
     name: "Tom Baker",
     company: "Baker & Sons General",
     trade: "Concrete",

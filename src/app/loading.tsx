@@ -10,7 +10,7 @@ export default function Loading() {
         aria-hidden="true"
         className="size-10 animate-spin rounded-full border-[3px] border-white/15 border-t-primary brightness-150 saturate-150"
       />
-      <span className="sr-only">Loading CrewUp…</span>
+      <span className="sr-only">Loading BuildLink…</span>
     </div>
   );
 }

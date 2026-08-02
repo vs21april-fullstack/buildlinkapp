@@ -27,7 +27,7 @@ export function Hero() {
             <span className="text-primary">Together.</span>
           </h1>
           <p className="animate-rise-delay-1 mt-6 max-w-[29rem] text-[1.05rem] leading-10 text-slate-600 sm:text-xl/10">
-            CrewUp is the marketplace for general contractors to find trusted
+            BuildLink is the marketplace for general contractors to find trusted
             subcontractors and build stronger teams.
           </p>
           <div className="animate-rise-delay-2 mt-10 flex flex-col gap-4 sm:flex-row">

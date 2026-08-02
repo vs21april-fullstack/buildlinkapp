@@ -12,7 +12,7 @@ const gcPlans = [
     name: "Starter",
     price: "0",
     period: "/mo",
-    description: "Perfect for trying CrewUp.",
+    description: "Perfect for trying BuildLink.",
     features: [
       "Company Profile",
       "Post 1 Project",
@@ -441,7 +441,7 @@ export function Pricing() {
 
         {/* Bottom note */}
         <p className="mt-4 text-center text-xs text-slate-400">
-          All plans include access to CrewUp&apos;s core platform and community.
+          All plans include access to BuildLink&apos;s core platform and community.
         </p>
       </div>
     </section>

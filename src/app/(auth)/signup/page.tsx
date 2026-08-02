@@ -124,7 +124,7 @@ const defaultType =
         <p className="mt-2 text-sm text-muted-foreground">
           We sent a confirmation link to{" "}
           <span className="font-semibold text-foreground">{confirmEmail}</span>.
-          Click it to activate your CrewUp account, then log in.
+          Click it to activate your BuildLink account, then log in.
         </p>
         <Button variant="outline" className="mt-6" asChild>
           <Link href="/login">Go to Log In</Link>
@@ -137,7 +137,7 @@ const defaultType =
     <div>
       <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
-        Join thousands of construction professionals on CrewUp.
+        Join thousands of contracting professionals on BuildLink.
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
@@ -265,7 +265,7 @@ const defaultType =
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          By signing up you agree to CrewUp&apos;s{" "}
+          By signing up you agree to BuildLink&apos;s{" "}
           <Link href="#" className="underline hover:text-foreground">
             Terms of Service
           </Link>{" "}

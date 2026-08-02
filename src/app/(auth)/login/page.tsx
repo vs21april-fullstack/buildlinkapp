@@ -84,7 +84,7 @@ const handleOAuth = async (provider: "google" | "facebook") => {
     <div>
       <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
-        Log in to your CrewUp account to manage your projects and crews.
+        Join thousands of contracting professionals on BuildLink.
       </p>
 
       <div className="mt-8 space-y-2.5">

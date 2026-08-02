@@ -10,16 +10,16 @@ const inter = Inter({
   subsets: ["latin"],
 });
 const siteDescription =
-  "CrewUp is the marketplace for general contractors to find trusted subcontractors and build stronger teams. Post projects, find work, and connect with verified construction professionals nationwide.";
+  "BuildLink is the marketplace for general contractors to find trusted subcontractors and build stronger teams. Post projects, find work, and connect with verified construction professionals nationwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "CrewUp — Build Better. Together.",
-    template: "%s | CrewUp",
+    default: "BuildLink — Build Better. Together.",
+    template: "%s | BuildLink",
   },
   description: siteDescription,
-  applicationName: "CrewUp",
+  applicationName: "BuildLink",
   keywords: [
     "subcontractors",
     "general contractors",
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
     "construction trades",
     "hire contractors",
     "post construction projects",
-    "CrewUp",
+    "BuildLink",
   ],
-  authors: [{ name: "CrewUp" }],
-  creator: "CrewUp",
+  authors: [{ name: "BuildLink" }],
+  creator: "BuildLink",
   publisher: "Robb Building Materials Co.",
   category: "construction",
   alternates: {
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "CrewUp",
+    siteName: "BuildLink",
     locale: "en_US",
-    title: "CrewUp — Build Better. Together.",
+    title: "BuildLink — Build Better. Together.",
     description: siteDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "CrewUp — Build Better. Together.",
+    title: "BuildLink — Build Better. Together.",
     description: siteDescription,
   },
   robots: {

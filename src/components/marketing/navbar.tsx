@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu } from "lucide-react";
@@ -25,6 +25,8 @@ const navLinks = [
       { label: "Help Center", href: "#help-center" },
       { label: "How It Works", href: "#how-it-works" },
       { label: "Pricing", href: "#pricing" },
+      { label: "Success Stories", href: "#testimonials" },
+      { label: "Community", href: "#community" },
       { label: "Log In", href: "/login" },
     ],
   },
@@ -47,7 +49,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-white/92 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="CrewUp home">
+        <Link href="/" aria-label="BuildLink home">
           <Logo className="[&_span:first-child]:size-11 [&_span:last-child>span:first-child]:text-[2.1rem]" />
         </Link>
 

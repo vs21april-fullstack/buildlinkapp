@@ -1,4 +1,4 @@
--- CrewUp — Supabase setup
+-- BuildLink — Supabase setup
 -- Run this in: Supabase Dashboard → SQL Editor → New query → paste → Run
 
 -- ============================================================

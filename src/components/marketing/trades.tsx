@@ -63,7 +63,7 @@ export function Trades() {
         </div>
         <div className="reveal-on-scroll">
           <Image
-            src="/images/find-contractors.jpg"
+            src="/images/find-contractors.png"
             alt="Two contractors in hi-vis vests and hard hats reviewing bids on a tablet"
             width={556}
             height={612}
