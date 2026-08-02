@@ -67,16 +67,16 @@ className="flex items-center gap-1 text-sm font-medium text-slate-700 transition
                 </button>
 
                {resourcesOpen && (
-  <div className="absolute left-0 top-full mt-3 w-48 rounded-2xl border border-blue-100 bg-white py-2 shadow-xl shadow-blue-900/10 ring-1 ring-black/5">
+  <div className="absolute left-0 top-full mt-3 w-48 rounded-2xl border border-emerald-100 bg-white py-2 shadow-xl shadow-emerald-900/10 ring-1 ring-black/5">
    
     {link.dropdown.map((item) => (
       <Link
         key={item.label}
         href={item.href}
         onClick={() => setResourcesOpen(false)}
-        className="group flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-blue-50 hover:text-blue-700"
+        className="group flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-emerald-50 hover:text-emerald-700"
       >
-        <span className="size-1.5 rounded-full bg-blue-200 transition-colors group-hover:bg-blue-500" />
+        <span className="size-1.5 rounded-full bg-emerald-200 transition-colors group-hover:bg-emerald-500" />
         {item.label}
       </Link>
     ))}

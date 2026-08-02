@@ -146,7 +146,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/60 transition-colors hover:text-blue-400"
+                      className="text-sm text-white/60 transition-colors hover:text-amber-400"
                       {...(link.href.startsWith("http")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
@@ -176,13 +176,13 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <Link
               href="/#"
-              className="text-sm text-white/50 transition-colors hover:text-blue-400"
+              className="text-sm text-white/50 transition-colors hover:text-amber-400"
             >
               Privacy Policy
             </Link>
             <Link
               href="/#"
-              className="text-sm text-white/50 transition-colors hover:text-blue-400"
+              className="text-sm text-white/50 transition-colors hover:text-amber-400"
             >
               Terms of Service
             </Link>
